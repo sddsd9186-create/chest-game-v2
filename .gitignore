@@ -18,8 +18,7 @@ chest_game.sqlite
 sessions.sqlite
 
 # Données locales et sauvegardes de migration (migrées automatiquement vers SQLite)
-data.json
-lang.json
+
 data.backup.*.json
 lang.backup.*.json
 

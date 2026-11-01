@@ -1,0 +1,1436 @@
+{
+  "games": [
+    {
+      "id": "mrv7axc77k0tf",
+      "secret": "zizi",
+      "clue": "za",
+      "reward": "niga",
+      "start": "2026-07-22T01:04",
+      "end": "2026-07-28T22:03",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-21T22:04:11.719Z"
+    },
+    {
+      "id": "mrv7bpy9vakg4",
+      "secret": "zizi",
+      "clue": "za",
+      "reward": "niga",
+      "start": "2026-07-22T00:05",
+      "end": "2026-07-28T22:03",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-21T22:04:48.801Z"
+    },
+    {
+      "id": "mrv7tes6v0o7y",
+      "secret": "az",
+      "clue": "c'est az",
+      "reward": "mon mesper",
+      "start": "2026-07-21T22:18:34.134Z",
+      "end": "2026-07-21T23:18:34.134Z",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-21T22:18:34.134Z",
+      "createdBy": "rafilevrai"
+    },
+    {
+      "id": "mrv82pjqnoqvn",
+      "secret": "az",
+      "clue": "c'est az",
+      "reward": "mon mesper",
+      "start": "2026-07-21T22:25:47.990Z",
+      "end": "2026-07-21T23:25:47.990Z",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-21T22:25:47.990Z",
+      "createdBy": "rafilevrai"
+    },
+    {
+      "id": "mrv888u7es6rf",
+      "secret": "az",
+      "clue": "c'est az",
+      "reward": "mon mesper",
+      "start": "2026-07-21T22:30:06.271Z",
+      "end": "2026-07-21T23:30:06.271Z",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-21T22:30:06.271Z",
+      "createdBy": "rafilevrai",
+      "autoIndices": true
+    },
+    {
+      "id": "mrv8gkn67y3do",
+      "secret": "as",
+      "clue": "zizi",
+      "reward": "ma bite",
+      "start": "2026-07-21T22:36:34.816Z",
+      "end": "2026-07-21T23:36:34.816Z",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-21T22:36:34.818Z",
+      "createdBy": "rafilevrai",
+      "autoIndices": true
+    },
+    {
+      "id": "mrv8nv1hxkj3u",
+      "secret": "a",
+      "clue": "a",
+      "reward": "a",
+      "start": "2026-07-21T22:42:14.883Z",
+      "end": "2026-07-21T23:42:14.883Z",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-21T22:42:14.885Z",
+      "createdBy": "rafilevrai"
+    },
+    {
+      "id": "mrv8ueuojalpr",
+      "secret": "az",
+      "clue": "c'est az",
+      "reward": "mon mesper",
+      "start": "2026-07-21T22:47:20.494Z",
+      "end": "2026-07-21T23:47:20.494Z",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-21T22:47:20.496Z",
+      "createdBy": "rafilevrai"
+    },
+    {
+      "id": "mrv91dck24hjx",
+      "secret": "ar",
+      "clue": "aws",
+      "reward": "az",
+      "start": "2026-07-21T22:52:45.133Z",
+      "end": "2026-07-21T23:52:45.133Z",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-21T22:52:45.140Z",
+      "createdBy": "rafilevrai"
+    },
+    {
+      "id": "mrv92k9p8oi51",
+      "secret": "a",
+      "clue": "a",
+      "reward": "a",
+      "start": "2026-07-21T22:53:40.765Z",
+      "end": "2026-07-21T23:53:40.765Z",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-21T22:53:40.765Z",
+      "createdBy": "rafilevrai"
+    },
+    {
+      "id": "mrv967mtmmfma",
+      "secret": "nig",
+      "clue": "a",
+      "reward": "a",
+      "start": "2026-07-21T22:56:31.011Z",
+      "end": "2026-07-21T23:56:31.011Z",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-21T22:56:31.013Z",
+      "createdBy": "rafilevrai",
+      "channelId": "1524034535011123443"
+    },
+    {
+      "id": "mrv9nftufz6n5",
+      "secret": "a",
+      "clue": "a",
+      "reward": "a",
+      "start": "2026-07-21T23:09:54.785Z",
+      "end": "2026-07-22T00:09:54.785Z",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-21T23:09:54.786Z",
+      "createdBy": "rafilevrai",
+      "channelId": "1524034535011123443",
+      "imageUrl": null
+    },
+    {
+      "id": "mrv9qlbz6wznm",
+      "secret": "a",
+      "clue": "a",
+      "reward": "a",
+      "start": "2026-07-21T23:12:21.885Z",
+      "end": "2026-07-22T00:12:21.885Z",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-21T23:12:21.887Z",
+      "createdBy": "rafilevrai",
+      "channelId": "1524034535011123443",
+      "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529250888806301819/1529264886859956354/Garamadundung.webp?ex=6a614e69&is=6a5ffce9&hm=391f07449e64e759e0a33d975d9ff79a6ae7296fe6e6b1ad6804ae41450c65af&"
+    },
+    {
+      "id": "mrvps8xhfyw12",
+      "secret": "RONALDODICTATOR",
+      "clue": "Mbappe",
+      "reward": "Garama",
+      "start": "2026-07-22T06:41:32.980Z",
+      "end": "2026-07-22T07:41:32.980Z",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-22T06:41:32.981Z",
+      "createdBy": "zmlgt",
+      "channelId": "1524034535011123443",
+      "imageUrl": null
+    },
+    {
+      "id": "mrvvtlig9ixl5",
+      "secret": "naguer",
+      "clue": "a",
+      "reward": "a",
+      "start": "2026-07-22T09:30:33.640Z",
+      "end": "2026-07-22T10:30:33.640Z",
+      "maxAttempts": null,
+      "active": true,
+      "createdAt": "2026-07-22T09:30:33.640Z",
+      "createdBy": "rafilevrai",
+      "channelId": "1529236351449305199",
+      "imageUrl": null
+    },
+    {
+      "id": "mrvyfd2x9uqq9",
+      "secret": "a",
+      "clue": "a",
+      "reward": "a",
+      "start": "2026-07-22T10:43:28.376Z",
+      "end": "2026-07-22T11:43:28.376Z",
+      "maxAttempts": null,
+      "active": false,
+      "createdAt": "2026-07-22T10:43:28.377Z",
+      "createdBy": "rafilevrai",
+      "channelId": "1524034535011123443",
+      "imageUrl": null
+    },
+    {
+      "id": "msutj9k90jkht",
+      "secret": "premierchestgametest",
+      "clue": "premier",
+      "reward": "los fruit 148m",
+      "start": "2026-08-15T20:18:28.521Z",
+      "end": "2026-08-15T20:19:28.521Z",
+      "maxAttempts": 500,
+      "active": true,
+      "createdAt": "2026-08-15T20:18:28.522Z",
+      "createdBy": "sdh0372",
+      "channelId": "1537836276118454303",
+      "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1538280738112147587/IMG_4008.png?ex=6a821b13&is=6a80c993&hm=1e79b207242581e13d1ac7454fa3b225d9be51eca1164c796ce747934c78b104&",
+      "completed": false
+    },
+    {
+      "id": "mt1zwzzta99w4",
+      "secret": "capi gullinidemerde67",
+      "clue": "c…gu…n.dem…e..",
+      "reward": "capitaine gullini 88m",
+      "start": "2026-08-20T20:51:30.233Z",
+      "end": "2026-08-21T13:31:30.233Z",
+      "maxAttempts": 10000,
+      "active": true,
+      "createdAt": "2026-08-20T20:51:30.233Z",
+      "createdBy": "sdh0372",
+      "channelId": "1537836276118454303",
+      "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1540100989158301766/IMG_4050.png?ex=6a88ba51&is=6a8768d1&hm=23de2e7ce962fb62bbad2b14a8ac9861cd8e39ed1cefcbab62e58695f5eda94f&",
+      "completed": false
+    }
+  ],
+  "winners": [
+    {
+      "id": "mrv7cm9k3k37q",
+      "gameId": "mrv7bpy9vakg4",
+      "playerName": "RafiLeVrai",
+      "word": "zizi",
+      "date": "2026-07-21T22:05:30.680Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv7uol5oqqfw",
+      "gameId": "mrv7tes6v0o7y",
+      "playerName": "ZM 🏯",
+      "word": "az",
+      "date": "2026-07-21T22:19:33.497Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv82sx4djttu",
+      "gameId": "mrv7tes6v0o7y",
+      "playerName": "RafiLeVrai",
+      "word": "az",
+      "date": "2026-07-21T22:25:52.360Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv89kp2g9pgw",
+      "gameId": "mrv82pjqnoqvn",
+      "playerName": "RafiLeVrai",
+      "word": "az",
+      "date": "2026-07-21T22:31:08.294Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv8hmqz9dliv",
+      "gameId": "mrv8gkn67y3do",
+      "playerName": "RafiLeVrai",
+      "word": "as",
+      "date": "2026-07-21T22:37:24.203Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv8xwtidzdnk",
+      "gameId": "mrv8nv1hxkj3u",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "date": "2026-07-21T22:50:03.750Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv8ybwi2k2jt",
+      "gameId": "mrv888u7es6rf",
+      "playerName": "RafiLeVrai",
+      "word": "az",
+      "date": "2026-07-21T22:50:23.298Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv92xoxinvyl",
+      "gameId": "mrv92k9p8oi51",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "date": "2026-07-21T22:53:58.161Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv96coqaw5j9",
+      "gameId": "mrv967mtmmfma",
+      "playerName": "RafiLeVrai",
+      "word": "nig",
+      "date": "2026-07-21T22:56:37.562Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv9nkxoj1phi",
+      "gameId": "mrv9nftufz6n5",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "date": "2026-07-21T23:10:01.404Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrvvtugr1ald4",
+      "gameId": "mrvvtlig9ixl5",
+      "playerName": "RafiLeVrai",
+      "word": "naguer",
+      "date": "2026-07-22T09:30:45.243Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrvyffrt8oqcd",
+      "gameId": "mrvyfd2x9uqq9",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "date": "2026-07-22T10:43:31.865Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrvyx07q4jotb",
+      "gameId": "mrvywnbjlca57",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "reward": "a",
+      "date": "2026-07-22T10:57:11.510Z",
+      "source": "discord",
+      "gameData": {
+        "id": "mrvywnbjlca57",
+        "secret": "a",
+        "clue": "a",
+        "reward": "a",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1529442110003220641/ChatGPT_Image_24_juin_2026_17_40_18.png?ex=6a61f376&is=6a60a1f6&hm=ef2771b8fcd77d5777fdcfe38c39f747d28820a7e6ac32c01b74f582cfdb001f&",
+        "createdBy": "rafilevrai"
+      }
+    },
+    {
+      "id": "mrvzeaplovrdf",
+      "gameId": "mrvz6apuyco3h",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "reward": "a",
+      "date": "2026-07-22T11:10:38.265Z",
+      "source": "discord",
+      "gameData": {
+        "id": "mrvz6apuyco3h",
+        "secret": "a",
+        "clue": "a",
+        "reward": "a",
+        "imageUrl": null,
+        "createdBy": "rafilevrai"
+      }
+    },
+    {
+      "id": "mrw0yt6c72lj2",
+      "gameId": "mrw0yqna0uasl",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "reward": "a",
+      "date": "2026-07-22T11:54:34.932Z",
+      "source": "discord",
+      "gameData": {
+        "id": "mrw0yqna0uasl",
+        "secret": "a",
+        "clue": "a",
+        "reward": "a",
+        "imageUrl": null,
+        "createdBy": "rafilevrai"
+      }
+    },
+    {
+      "id": "mrw1l7v2dmrz4",
+      "gameId": "mrw1dini052c4",
+      "playerName": "ZM 🏯",
+      "word": "DINO",
+      "reward": "Garama",
+      "date": "2026-07-22T12:12:00.398Z",
+      "source": "discord",
+      "gameData": {
+        "id": "mrw1dini052c4",
+        "secret": "DINO",
+        "clue": "Animal",
+        "reward": "Garama",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1529459500678123560/323F393E-F16B-4CB5-9C27-403955833BBD.png?ex=6a6203a8&is=6a60b228&hm=ee56d6552ea9c1b915ae247e2260b50607095df9068b13379ec862e9c7012eaa&",
+        "createdBy": "zmlgt"
+      }
+    },
+    {
+      "id": "ms0efsir00vbk",
+      "gameId": "ms0efdx579w0t",
+      "playerName": "RafiLeVrai",
+      "word": "Garama",
+      "reward": "Garama",
+      "date": "2026-07-25T13:22:46.947Z",
+      "source": "discord",
+      "gameData": {
+        "id": "ms0efdx579w0t",
+        "secret": "Garama",
+        "clue": "Brainrot",
+        "reward": "Garama",
+        "imageUrl": null,
+        "createdBy": "zmlgt"
+      }
+    },
+    {
+      "id": "ms8u90ea9wnpg",
+      "gameId": "ms8tsuterfw2y",
+      "playerName": "𝐑𝐮𝐝𝐢𝐱",
+      "word": "RONALDO67",
+      "reward": "Strawberrita 26M",
+      "date": "2026-07-31T11:07:33.826Z",
+      "source": "discord",
+      "gameData": {
+        "id": "ms8tsuterfw2y",
+        "secret": "RONALDO67",
+        "clue": "67",
+        "reward": "Strawberrita 26M",
+        "imageUrl": null,
+        "createdBy": "zmlgt"
+      }
+    },
+    {
+      "id": "ms91h3l4zuocs",
+      "gameId": "ms9152g4n7wlb",
+      "playerName": "Silver-fox",
+      "word": "ketupat4free",
+      "reward": "Ketupat Diams",
+      "date": "2026-07-31T14:29:48.520Z",
+      "source": "discord",
+      "gameData": {
+        "id": "ms9152g4n7wlb",
+        "secret": "ketupat4free",
+        "clue": "k",
+        "reward": "Ketupat Diams",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1532754820753260676/Capture_decran_2026-07-31_161953.png?ex=6a6e00aa&is=6a6caf2a&hm=3a9080bd4b46971f475bb2b7b9d71b9d6490780a4423d2a660ea67983130e725&",
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "ms92okfcvpctk",
+      "gameId": "ms92nq3kla0kj",
+      "playerName": "ZM 🏯",
+      "word": "MONEY67",
+      "reward": "Money Money Puggy",
+      "date": "2026-07-31T15:03:36.552Z",
+      "source": "discord",
+      "gameData": {
+        "id": "ms92nq3kla0kj",
+        "secret": "MONEY67",
+        "clue": "67",
+        "reward": "Money Money Puggy",
+        "imageUrl": null,
+        "createdBy": "zmlgt"
+      }
+    },
+    {
+      "id": "ms936fid314y3",
+      "gameId": "ms92thi1koxti",
+      "playerName": "𝐑𝐮𝐝𝐢𝐱",
+      "word": "FIREKETUPAT210REGU",
+      "reward": "Ketuat Muta Flamme",
+      "date": "2026-07-31T15:17:29.989Z",
+      "source": "discord",
+      "gameData": {
+        "id": "ms92thi1koxti",
+        "secret": "FIREKETUPAT210REGU",
+        "clue": "4 mot",
+        "reward": "Ketuat Muta Flamme",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1532766643804045472/Capture_decran_2026-07-31_170715.png?ex=6a6e0bad&is=6a6cba2d&hm=ae42c5740c726148744e763608cf59592b2c99134916d8a0a29547f36afedc61&",
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "ms9415ve4cq59",
+      "gameId": "ms93b8wfjomvp",
+      "playerName": "Sdh5449",
+      "word": "OFFERKETUPAT67TRAITFIRE",
+      "reward": "Ketupat Muta Fire",
+      "date": "2026-07-31T15:41:23.834Z",
+      "source": "discord",
+      "gameData": {
+        "id": "ms93b8wfjomvp",
+        "secret": "OFFERKETUPAT67TRAITFIRE",
+        "clue": "4 MOT 1 NOMBRE",
+        "reward": "Ketupat Muta Fire",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1532770120152383618/Capture_decran_2026-07-31_170715.png?ex=6a6e0eea&is=6a6cbd6a&hm=cd869677b9a8762a6940d31148d25ee1e1ae3e1f5b18e3e9e2c8ad2652a13dc6&",
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "ms94i9npcslla",
+      "gameId": "ms943ywy06n6n",
+      "playerName": "Kairo_2k",
+      "word": "SDH777KETUPAT67",
+      "reward": "Ketupat Fire",
+      "date": "2026-07-31T15:54:41.893Z",
+      "source": "discord",
+      "gameData": {
+        "id": "ms943ywy06n6n",
+        "secret": "SDH777KETUPAT67",
+        "clue": "2 MOT 2 NOMBRES",
+        "reward": "Ketupat Fire",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1532775740259569835/Capture_decran_2026-07-31_170715.png?ex=6a6e1426&is=6a6cc2a6&hm=615fc54927de10c8fd6f0c43d83e94362c2d09609e97cb5f6cc92c816f9268bb&",
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "ms94nt5v1ctxs",
+      "gameId": "ms94npclgbh01",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "reward": "a",
+      "date": "2026-07-31T15:59:00.451Z",
+      "source": "discord",
+      "gameData": {
+        "id": "ms94npclgbh01",
+        "secret": "a",
+        "clue": "a",
+        "reward": "a",
+        "imageUrl": null,
+        "createdBy": "rafilevrai"
+      }
+    },
+    {
+      "id": "ms9586s3mej3v",
+      "gameId": "ms94v2qc6w2oe",
+      "playerName": "Kairo_2k",
+      "word": "KETUPAT5BSECRET",
+      "reward": "Ketupat Fire",
+      "date": "2026-07-31T16:14:51.219Z",
+      "source": "discord",
+      "gameData": {
+        "id": "ms94v2qc6w2oe",
+        "secret": "KETUPAT5BSECRET",
+        "clue": "2 MOT 1 LETTRE 1 CHIFFRE",
+        "reward": "Ketupat Fire",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1532781043709509744/Capture_decran_2026-07-31_170715.png?ex=6a6e1916&is=6a6cc796&hm=44d488eb24e44a9407ea0fe059a2a9f863e646594d8406018f3155b81a6eab89&",
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "ms95ittz69md6",
+      "gameId": "ms94pey4zzbyj",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "reward": "a",
+      "date": "2026-07-31T16:23:07.655Z",
+      "source": "discord",
+      "gameData": {
+        "id": "ms94pey4zzbyj",
+        "secret": "a",
+        "clue": "a",
+        "reward": "a",
+        "imageUrl": null,
+        "createdBy": "rafilevrai"
+      }
+    },
+    {
+      "id": "ms95lqn92gti0",
+      "gameId": "ms95d3ewygy11",
+      "playerName": "Seilo",
+      "word": "KETUDIAM67FREE",
+      "reward": "Ketupat Diams",
+      "date": "2026-07-31T16:25:23.493Z",
+      "source": "discord",
+      "gameData": {
+        "id": "ms95d3ewygy11",
+        "secret": "KETUDIAM67FREE",
+        "clue": "3 MOT 1 NOMBRE",
+        "reward": "Ketupat Diams",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1532784570997674205/Capture_decran_2026-07-31_181828.png?ex=6a6e1c5f&is=6a6ccadf&hm=a73150d5fbd48dc4fa91ee2242f86bb9800609be377cb956a83b6f50277e2cc5&",
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "ms95q3yclwfjr",
+      "gameId": "ms95pjf0394i6",
+      "playerName": "RafiLeVrai",
+      "word": "n",
+      "reward": "n",
+      "date": "2026-07-31T16:28:47.364Z",
+      "source": "discord",
+      "gameData": {
+        "id": "ms95pjf0394i6",
+        "secret": "n",
+        "clue": "n",
+        "reward": "n",
+        "imageUrl": null,
+        "createdBy": "rafilevrai"
+      }
+    },
+    {
+      "id": "ms962stsiaggz",
+      "gameId": "ms95ppcy23cqc",
+      "playerName": "2026_Furkann",
+      "word": "67SABKETUKEPAT525DIAMSDIAMS",
+      "reward": "ketupat diams 52.5",
+      "date": "2026-07-31T16:38:39.472Z",
+      "source": "discord",
+      "gameData": {
+        "id": "ms95ppcy23cqc",
+        "secret": "67SABKETUKEPAT525DIAMSDIAMS",
+        "clue": "2 nombre 5 Mot 27 lettres",
+        "reward": "ketupat diams 52.5",
+        "imageUrl": null,
+        "createdBy": "seilo_yt"
+      }
+    },
+    {
+      "id": "ms9nfddh1anmu",
+      "gameId": "ms9nbzbwdtkcw",
+      "playerName": "Kaizen",
+      "word": "LOS777TANGCITOS67",
+      "reward": "Los Tangcitos",
+      "date": "2026-08-01T00:44:19.445Z",
+      "source": "discord",
+      "gameData": {
+        "id": "ms9nbzbwdtkcw",
+        "secret": "LOS777TANGCITOS67",
+        "clue": "17 caractères",
+        "reward": "Los Tangcitos",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1532911159395483708/image.png?ex=6a6e9244&is=6a6d40c4&hm=f93720e8aedb1920cee9fa767d75766a310795e56a4aefa2e7b273425dcf7ca4&",
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "msaelejzo0c8o",
+      "gameId": "msae68d9frv0e",
+      "playerName": "𝕃𝕒 𝔾𝕦𝕚🎸😈",
+      "word": "67KETCHURU148MTACO",
+      "reward": "Ketchuru 148M Taco",
+      "date": "2026-08-01T13:24:50.543Z",
+      "source": "discord",
+      "gameData": {
+        "id": "msae68d9frv0e",
+        "secret": "67KETCHURU148MTACO",
+        "clue": "67",
+        "reward": "Ketchuru 148M Taco",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1533100243967541308/Capture_decran_2026-08-01_151124.png?ex=6a6f425d&is=6a6df0dd&hm=5fbef329f31182414b3e467e4e6b71a3204489e1fff446c1a94caaf26cfc27c3&",
+        "createdBy": "zmlgt"
+      }
+    },
+    {
+      "id": "msaobxxx324lq",
+      "gameId": "msao4u6bm6hrk",
+      "playerName": "Rena",
+      "word": "KETUPAT4FREE123",
+      "reward": "Ketupat Kepat Diams",
+      "date": "2026-08-01T17:57:25.271Z",
+      "source": "discord",
+      "gameData": {
+        "id": "msao4u6bm6hrk",
+        "secret": "KETUPAT4FREE123",
+        "clue": "2 MOT 2 NOMBRES",
+        "reward": "Ketupat Kepat Diams",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1533170419279073573/Capture_decran_2026-07-31_161953.png?ex=6a6f83b8&is=6a6e3238&hm=96798d98b07fe1cc873a83c021e091c13eeaf42620faa011cc10522d8d9103af&",
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "msaohx8gv3uon",
+      "gameId": "msaod6j7rhrqd",
+      "playerName": "AaronS2809",
+      "word": "KETU777KEPAT67",
+      "reward": "Ketupat Diams",
+      "date": "2026-08-01T18:02:04.288Z",
+      "source": "discord",
+      "gameData": {
+        "id": "msaod6j7rhrqd",
+        "secret": "KETU777KEPAT67",
+        "clue": "2 MOT 2 NOMBRES",
+        "reward": "Ketupat Diams",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1533172053274919112/Capture_decran_2026-07-31_161953.png?ex=6a6f853e&is=6a6e33be&hm=0a937246a0a1ecc5d4a0a6d3eeebc237c9531b880abd9413937fd6c3ba07f7ac&",
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "mscgdt42jy2ub",
+      "gameId": "mscgbd1gwsld0",
+      "playerName": "Kairo_2k",
+      "word": "LOSTICTAC4FREE",
+      "reward": "Los Tic Tac",
+      "date": "2026-08-02T23:50:27.746Z",
+      "source": "discord",
+      "gameData": {
+        "id": "mscgbd1gwsld0",
+        "secret": "LOSTICTAC4FREE",
+        "clue": "13 lettres 1 chiffre",
+        "reward": "Los Tic Tac",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1533622564360814712/Capture_decran_2026-08-03_014745.png?ex=6a7128d0&is=6a6fd750&hm=bd8645c771e568927a431b57c0420e3fdac166387b563440d07aeee3247e1439&",
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "mscia8n8k8x7x",
+      "gameId": "msci84j1uxtul",
+      "playerName": "Kaizen",
+      "word": "LOSTANGCITOS777",
+      "reward": "Los Tang Citos",
+      "date": "2026-08-03T00:43:40.484Z",
+      "source": "discord",
+      "gameData": {
+        "id": "msci84j1uxtul",
+        "secret": "LOSTANGCITOS777",
+        "clue": "12 LETTRES 3 CHIFFRES",
+        "reward": "Los Tang Citos",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1533636020342358119/Capture_decran_2026-08-03_014013.png?ex=6a713558&is=6a6fe3d8&hm=5fde415094755fa4d7d3b8daf231fd8cf083058deffb031eeda8f7999b818960&",
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "msdnob31hf4e2",
+      "gameId": "msdnjrh0at9fr",
+      "playerName": "🖤◤✞ Astral✞◥🖤",
+      "word": "TANGCITOS777FREE67",
+      "reward": "Los TangCitos",
+      "date": "2026-08-03T20:02:21.085Z",
+      "source": "discord",
+      "gameData": {
+        "id": "msdnjrh0at9fr",
+        "secret": "TANGCITOS777FREE67",
+        "clue": "13 LETTRES 5 CHIFFRES",
+        "reward": "Los TangCitos",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1533927136300368104/Capture_decran_2026-08-03_215750.png?ex=6a724478&is=6a70f2f8&hm=1963d08216566e2d64a113be858a7a52370ea4eb3df95627cd3a7f7fd6aecc67&",
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "msdnyer7ybbiy",
+      "gameId": "msdnsj07muxrb",
+      "playerName": "🖤◤✞ Astral✞◥🖤",
+      "word": "GIVE4FREETANGTANG",
+      "reward": "Los Tang Citos",
+      "date": "2026-08-03T20:10:12.403Z",
+      "source": "discord",
+      "gameData": {
+        "id": "msdnsj07muxrb",
+        "secret": "GIVE4FREETANGTANG",
+        "clue": "16 LETTRES 1 CHIFFRE",
+        "reward": "Los Tang Citos",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1533928843973230742/Capture_decran_2026-08-03_215750.png?ex=6a72460f&is=6a70f48f&hm=362b87096f59db612394cc76403134a071d7c0dfc7e9590539e01e94b29eeb5c&",
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "mskm9w7kkeecd",
+      "gameId": "mskksswz01nr9",
+      "playerName": "TikTok Zeyko",
+      "word": "free1grandecombiforthesmarter",
+      "reward": "grande combinaison",
+      "date": "2026-08-08T16:57:32.240Z",
+      "source": "discord",
+      "gameData": {
+        "id": "mskksswz01nr9",
+        "secret": "free1grandecombiforthesmarter",
+        "clue": "grande combinaison",
+        "reward": "grande combinaison",
+        "imageUrl": null,
+        "createdBy": "unreal_rudix"
+      }
+    },
+    {
+      "id": "msukiqt3wnoi9",
+      "gameId": "msukiah1celel",
+      "playerName": "2026_Furkann",
+      "word": "NEGROHITLERTIKTOKJESUISMINEUR6767",
+      "reward": "strawberry divin 7.5B",
+      "date": "2026-08-15T16:06:07.671Z",
+      "source": "discord",
+      "gameData": {
+        "id": "msukiah1celel",
+        "secret": "NEGROHITLERTIKTOKJESUISMINEUR6767",
+        "clue": "29 lettres 4 chiffres",
+        "reward": "strawberry divin 7.5B",
+        "imageUrl": null,
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "msuu32kqwo7c1",
+      "gameId": "msutuq72fexey",
+      "playerName": "NERCO92i",
+      "word": "losfruitfreebrazil",
+      "reward": "los fruit 143m",
+      "date": "2026-08-15T20:33:52.586Z",
+      "source": "discord",
+      "gameData": {
+        "id": "msutuq72fexey",
+        "secret": "losfruitfreebrazil",
+        "clue": "los",
+        "reward": "los fruit 143m",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1538282981238771854/IMG_4008.png?ex=6a821d2a&is=6a80cbaa&hm=bfaa193bab8932fc0eb5ca5764f83329516b2e1175e1293685306d52c2b6f9c2&",
+        "createdBy": "sdh0372"
+      }
+    },
+    {
+      "id": "msuv6wzk4k9ud",
+      "gameId": "msuumh9dvoob7",
+      "playerName": "ZM 🏯",
+      "word": "NercoleBest67doroQuoicoubeh",
+      "reward": "los fruit 143m",
+      "date": "2026-08-15T21:04:51.584Z",
+      "source": "discord",
+      "gameData": {
+        "id": "msuumh9dvoob7",
+        "secret": "NercoleBest67doroQuoicoubeh",
+        "clue": "N….leB…..doroQuoi……",
+        "reward": "los fruit 143m",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1538288411578867833/IMG_4008.png?ex=6a822239&is=6a80d0b9&hm=562438888cc7479147b5ddc91d97ff2b118f26aa61e63cb5969d432555a3158c&",
+        "createdBy": "sdh0372"
+      }
+    },
+    {
+      "id": "msuwka92wm6u7",
+      "gameId": "msuvjsnbtchxh",
+      "playerName": "NERCO92i",
+      "word": "WZMANDSILVERFOXFORTHEGIVEWAY67",
+      "reward": "LOS COMBI TACO LOS FRUIT BRAZIL LOS TANG BUBBLE POGO PUINGUIN",
+      "date": "2026-08-15T21:43:14.918Z",
+      "source": "discord",
+      "gameData": {
+        "id": "msuvjsnbtchxh",
+        "secret": "WZMANDSILVERFOXFORTHEGIVEWAY67",
+        "clue": "67",
+        "reward": "LOS COMBI TACO LOS FRUIT BRAZIL LOS TANG BUBBLE POGO PUINGUIN",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1538294931196616734/Capture_decran_2026-08-15_231141.png?ex=6a82284b&is=6a80d6cb&hm=53f27869371981594ee189b68db8c0fc8686f2831a7d008e28f4cbf2291f4463&",
+        "createdBy": "zmlgt"
+      }
+    },
+    {
+      "id": "msuxl41lf5rg3",
+      "gameId": "msuwq76emf0dx",
+      "playerName": "Silver-fox",
+      "word": "moneypuggypetitpaffzm",
+      "reward": "money puggy",
+      "date": "2026-08-15T22:11:53.145Z",
+      "source": "discord",
+      "gameData": {
+        "id": "msuwq76emf0dx",
+        "secret": "moneypuggypetitpaffzm",
+        "clue": "m….p….p….p…..",
+        "reward": "money puggy",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1538303228855189594/IMG_4010.png?ex=6a823006&is=6a80de86&hm=77b0c89ea0899bb12e3def41d8d5d7d56e6eb7192526d1e307626bfb40c19d18&",
+        "createdBy": "sdh0372"
+      }
+    },
+    {
+      "id": "msuy1x51g7lyv",
+      "gameId": "msuxsodd7fs0t",
+      "playerName": "ZM 🏯",
+      "word": "POURSOLVERFIXMONTAGNEGROSBOURSIN",
+      "reward": "Tic Tac Et Monney Monney puggy",
+      "date": "2026-08-15T22:24:57.349Z",
+      "source": "discord",
+      "gameData": {
+        "id": "msuxsodd7fs0t",
+        "secret": "POURSOLVERFIXMONTAGNEGROSBOURSIN",
+        "clue": "Silver Fox",
+        "reward": "Tic Tac Et Monney Monney puggy",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1538310758163808476/image.png?ex=6a823709&is=6a80e589&hm=04a3d27f6ed8300e91883ed118d27d124ac6d96f8b1ceb9e62c370197fb392c8&",
+        "createdBy": "zmlgt"
+      }
+    },
+    {
+      "id": "msw2r0bdcy0bm",
+      "gameId": "msw1xxjai08ig",
+      "playerName": "𝕃𝕒 𝔾𝕦𝕚🎸😈",
+      "word": "LESFRUITETLESLEGUMES67IVYGUGUGAGA",
+      "reward": "tic tac sahur",
+      "date": "2026-08-16T17:24:12.505Z",
+      "source": "discord",
+      "gameData": {
+        "id": "msw1xxjai08ig",
+        "secret": "LESFRUITETLESLEGUMES67IVYGUGUGAGA",
+        "clue": "Ref chinoise",
+        "reward": "tic tac sahur",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1538593579717500998/Capture_decran_2026-08-16_001448.png?ex=6a833e6f&is=6a81ecef&hm=3e1c6e03344f6b9f3f60f5806009cc8b69cf0f5e17cb100a59343704e1b338be&",
+        "createdBy": "rafilevrai"
+      }
+    },
+    {
+      "id": "mt0c4ka4d0cuo",
+      "gameId": "mt0c4ev92pjd3",
+      "playerName": "RafiLeVrai",
+      "word": "test",
+      "reward": "test",
+      "date": "2026-08-19T16:57:46.156Z",
+      "source": "discord",
+      "gameData": {
+        "id": "mt0c4ev92pjd3",
+        "secret": "test",
+        "clue": "test",
+        "reward": "test",
+        "imageUrl": null,
+        "createdBy": "rafilevrai"
+      }
+    },
+    {
+      "id": "mt3ehnkc0rmqd",
+      "gameId": "mt3eexqsdkm5p",
+      "playerName": "JSP 🤷",
+      "word": "LCAPITANOGULLINI67",
+      "reward": "Capitano Gullini",
+      "date": "2026-08-21T20:27:14.700Z",
+      "source": "discord",
+      "gameData": {
+        "id": "mt3eexqsdkm5p",
+        "secret": "LCAPITANOGULLINI67",
+        "clue": "16 LETTRES 2 CHIFFRES",
+        "reward": "Capitano Gullini",
+        "imageUrl": null,
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "mt96chy60qof1",
+      "gameId": "mt968uz5fs1oe",
+      "playerName": "Aykoな愛🥥",
+      "word": "LIVY67",
+      "reward": "67 Lava",
+      "date": "2026-08-25T21:25:54.270Z",
+      "source": "discord",
+      "gameData": {
+        "id": "mt968uz5fs1oe",
+        "secret": "LIVY67",
+        "clue": "3 lettres 2 chiffres",
+        "reward": "67 Lava",
+        "imageUrl": null,
+        "createdBy": "2026._furkann"
+      }
+    },
+    {
+      "id": "mv2fckn39pcp2",
+      "gameId": "mv2eh24arrmfs",
+      "playerName": "Argh ⛏",
+      "word": "WNEWSERVER",
+      "reward": "Ketchuru And Mustutu 42.5M",
+      "date": "2026-10-10T13:22:55.743Z",
+      "source": "discord",
+      "gameData": {
+        "id": "mv2eh24arrmfs",
+        "secret": "WNEWSERVER",
+        "clue": "New",
+        "reward": "Ketchuru And Mustutu 42.5M",
+        "imageUrl": "https://cdn.discordapp.com/ephemeral-attachments/1529440165251121194/1558463714410242170/Capture_decran_2026-10-10_144143.png?ex=6acb87f0&is=6aca3670&hm=a155f971a84c59ac5dbb46087a0ae2768a0185a8926e8a8d5ea6f83e2ba6103a&",
+        "createdBy": "zmlgt"
+      }
+    },
+    {
+      "id": "mv2hasnrw2td3",
+      "gameId": "mv2fhqnf1rz0v",
+      "playerName": "RafiLeVrai",
+      "word": "67COMMUZAYTOS",
+      "reward": "KETCHURU AND MUSTURU 42.5M",
+      "date": "2026-10-10T14:17:32.055Z",
+      "source": "discord",
+      "gameData": {
+        "id": "mv2fhqnf1rz0v",
+        "secret": "67COMMUZAYTOS",
+        "clue": "..C..........",
+        "reward": "KETCHURU AND MUSTURU 42.5M",
+        "imageUrl": null,
+        "createdBy": "zmlgt"
+      }
+    }
+  ],
+  "guesses": [
+    {
+      "id": "mrv7cm9kpvzik",
+      "gameId": "mrv7bpy9vakg4",
+      "playerName": "RafiLeVrai",
+      "word": "zizi",
+      "correct": true,
+      "date": "2026-07-21T22:05:30.680Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv7uol532xr0",
+      "gameId": "mrv7tes6v0o7y",
+      "playerName": "ZM 🏯",
+      "word": "az",
+      "correct": true,
+      "date": "2026-07-21T22:19:33.497Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv82sx46f3lx",
+      "gameId": "mrv7tes6v0o7y",
+      "playerName": "RafiLeVrai",
+      "word": "az",
+      "correct": true,
+      "date": "2026-07-21T22:25:52.360Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv89kp2r8nak",
+      "gameId": "mrv82pjqnoqvn",
+      "playerName": "RafiLeVrai",
+      "word": "az",
+      "correct": true,
+      "date": "2026-07-21T22:31:08.294Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv8hmqzhdoyl",
+      "gameId": "mrv8gkn67y3do",
+      "playerName": "RafiLeVrai",
+      "word": "as",
+      "correct": true,
+      "date": "2026-07-21T22:37:24.203Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv8xwtit402k",
+      "gameId": "mrv8nv1hxkj3u",
+      "playerName": "RafiLeVrai",
+      "word": "as",
+      "correct": true,
+      "date": "2026-07-21T22:50:03.750Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv8ybwi9ldlf",
+      "gameId": "mrv888u7es6rf",
+      "playerName": "RafiLeVrai",
+      "word": "az",
+      "correct": true,
+      "date": "2026-07-21T22:50:23.298Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv92xowslg3k",
+      "gameId": "mrv92k9p8oi51",
+      "playerName": "RafiLeVrai",
+      "word": "wallah",
+      "correct": true,
+      "date": "2026-07-21T22:53:58.160Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv96coqnowuj",
+      "gameId": "mrv967mtmmfma",
+      "playerName": "RafiLeVrai",
+      "word": "nig",
+      "correct": true,
+      "date": "2026-07-21T22:56:37.562Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrv9nkxoxyrpz",
+      "gameId": "mrv9nftufz6n5",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "correct": true,
+      "date": "2026-07-21T23:10:01.404Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrvvtugqfqdtl",
+      "gameId": "mrvvtlig9ixl5",
+      "playerName": "RafiLeVrai",
+      "word": "naguer",
+      "correct": true,
+      "date": "2026-07-22T09:30:45.243Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrvyffrt70m1i",
+      "gameId": "mrvyfd2x9uqq9",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "correct": true,
+      "date": "2026-07-22T10:43:31.865Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrvyx07qjwshe",
+      "gameId": "mrvywnbjlca57",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "correct": true,
+      "date": "2026-07-22T10:57:11.510Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrvzeapls42ec",
+      "gameId": "mrvz6apuyco3h",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "correct": true,
+      "date": "2026-07-22T11:10:38.265Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrw0yt6coufvt",
+      "gameId": "mrw0yqna0uasl",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "correct": true,
+      "date": "2026-07-22T11:54:34.932Z",
+      "source": "discord"
+    },
+    {
+      "id": "mrw1l7v2utlkd",
+      "gameId": "mrw1dini052c4",
+      "playerName": "ZM 🏯",
+      "word": "dino",
+      "correct": true,
+      "date": "2026-07-22T12:12:00.398Z",
+      "source": "discord"
+    },
+    {
+      "id": "ms0efsirq6kv5",
+      "gameId": "ms0efdx579w0t",
+      "playerName": "RafiLeVrai",
+      "word": "garama",
+      "correct": true,
+      "date": "2026-07-25T13:22:46.947Z",
+      "source": "discord"
+    },
+    {
+      "id": "ms8u90ea9rkxl",
+      "gameId": "ms8tsuterfw2y",
+      "playerName": "𝐑𝐮𝐝𝐢𝐱",
+      "word": "ronaldo67",
+      "correct": true,
+      "date": "2026-07-31T11:07:33.826Z",
+      "source": "discord"
+    },
+    {
+      "id": "ms91h3l4hkvla",
+      "gameId": "ms9152g4n7wlb",
+      "playerName": "Silver-fox",
+      "word": "ketupat4free",
+      "correct": true,
+      "date": "2026-07-31T14:29:48.520Z",
+      "source": "discord"
+    },
+    {
+      "id": "ms92okfcfmfuo",
+      "gameId": "ms92nq3kla0kj",
+      "playerName": "ZM 🏯",
+      "word": "money67",
+      "correct": true,
+      "date": "2026-07-31T15:03:36.552Z",
+      "source": "discord"
+    },
+    {
+      "id": "ms936fidzu082",
+      "gameId": "ms92thi1koxti",
+      "playerName": "𝐑𝐮𝐝𝐢𝐱",
+      "word": "fireketupat210regu",
+      "correct": true,
+      "date": "2026-07-31T15:17:29.989Z",
+      "source": "discord"
+    },
+    {
+      "id": "ms9415veoiisb",
+      "gameId": "ms93b8wfjomvp",
+      "playerName": "Sdh5449",
+      "word": "offerketupat67traitfire",
+      "correct": true,
+      "date": "2026-07-31T15:41:23.834Z",
+      "source": "discord"
+    },
+    {
+      "id": "ms94i9np91gx8",
+      "gameId": "ms943ywy06n6n",
+      "playerName": "Kairo_2k",
+      "word": "sdh777ketupat67",
+      "correct": true,
+      "date": "2026-07-31T15:54:41.893Z",
+      "source": "discord"
+    },
+    {
+      "id": "ms94nt5vh2juf",
+      "gameId": "ms94npclgbh01",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "correct": true,
+      "date": "2026-07-31T15:59:00.451Z",
+      "source": "discord"
+    },
+    {
+      "id": "ms9586s2ygoxt",
+      "gameId": "ms94v2qc6w2oe",
+      "playerName": "Kairo_2k",
+      "word": "ketupat5bsecret",
+      "correct": true,
+      "date": "2026-07-31T16:14:51.219Z",
+      "source": "discord"
+    },
+    {
+      "id": "ms95ittymla0n",
+      "gameId": "ms94pey4zzbyj",
+      "playerName": "RafiLeVrai",
+      "word": "a",
+      "correct": true,
+      "date": "2026-07-31T16:23:07.655Z",
+      "source": "discord"
+    },
+    {
+      "id": "ms95lqn9yltzt",
+      "gameId": "ms95d3ewygy11",
+      "playerName": "Seilo",
+      "word": "ketudiam67freee",
+      "correct": true,
+      "date": "2026-07-31T16:25:23.493Z",
+      "source": "discord"
+    },
+    {
+      "id": "ms95q3yczlei1",
+      "gameId": "ms95pjf0394i6",
+      "playerName": "RafiLeVrai",
+      "word": "n",
+      "correct": true,
+      "date": "2026-07-31T16:28:47.364Z",
+      "source": "discord"
+    },
+    {
+      "id": "ms962stsdy165",
+      "gameId": "ms95ppcy23cqc",
+      "playerName": "2026_Furkann",
+      "word": "67sabketukepat525diamsdiams",
+      "correct": true,
+      "date": "2026-07-31T16:38:39.472Z",
+      "source": "discord"
+    },
+    {
+      "id": "ms9nfddh4a6wo",
+      "gameId": "ms9nbzbwdtkcw",
+      "playerName": "Kaizen",
+      "word": "los777tangcitos67",
+      "correct": true,
+      "date": "2026-08-01T00:44:19.445Z",
+      "source": "discord"
+    },
+    {
+      "id": "msaelejzpw2l4",
+      "gameId": "msae68d9frv0e",
+      "playerName": "𝕃𝕒 𝔾𝕦𝕚🎸😈",
+      "word": "67ketchuru148mtaco",
+      "correct": true,
+      "date": "2026-08-01T13:24:50.543Z",
+      "source": "discord"
+    },
+    {
+      "id": "msaobxxx63v2n",
+      "gameId": "msao4u6bm6hrk",
+      "playerName": "Rena",
+      "word": "ketupat4free123",
+      "correct": true,
+      "date": "2026-08-01T17:57:25.269Z",
+      "source": "discord"
+    },
+    {
+      "id": "msaohx8ggb8b1",
+      "gameId": "msaod6j7rhrqd",
+      "playerName": "AaronS2809",
+      "word": "ketu777kepat67",
+      "correct": true,
+      "date": "2026-08-01T18:02:04.288Z",
+      "source": "discord"
+    },
+    {
+      "id": "mscgdt4128tos",
+      "gameId": "mscgbd1gwsld0",
+      "playerName": "Kairo_2k",
+      "word": "lostictac4free",
+      "correct": true,
+      "date": "2026-08-02T23:50:27.746Z",
+      "source": "discord"
+    },
+    {
+      "id": "mscia8n8e8ttn",
+      "gameId": "msci84j1uxtul",
+      "playerName": "Kaizen",
+      "word": "lostangcitos777",
+      "correct": true,
+      "date": "2026-08-03T00:43:40.484Z",
+      "source": "discord"
+    },
+    {
+      "id": "msdnob31ublx6",
+      "gameId": "msdnjrh0at9fr",
+      "playerName": "🖤◤✞ Astral✞◥🖤",
+      "word": "tangcitos777free67",
+      "correct": true,
+      "date": "2026-08-03T20:02:21.085Z",
+      "source": "discord"
+    },
+    {
+      "id": "msdnyer7ssse3",
+      "gameId": "msdnsj07muxrb",
+      "playerName": "🖤◤✞ Astral✞◥🖤",
+      "word": "give4freetangtang",
+      "correct": true,
+      "date": "2026-08-03T20:10:12.403Z",
+      "source": "discord"
+    },
+    {
+      "id": "mskm9w7kw090t",
+      "gameId": "mskksswz01nr9",
+      "playerName": "TikTok Zeyko",
+      "word": "free1grandecombiforthesmarter",
+      "correct": true,
+      "date": "2026-08-08T16:57:32.240Z",
+      "source": "discord"
+    },
+    {
+      "id": "msukiqt3474zp",
+      "gameId": "msukiah1celel",
+      "playerName": "2026_Furkann",
+      "word": "negrohitlertiktokjesuismineur6767",
+      "correct": true,
+      "date": "2026-08-15T16:06:07.671Z",
+      "source": "discord"
+    },
+    {
+      "id": "msuu32kq7ndw3",
+      "gameId": "msutuq72fexey",
+      "playerName": "NERCO92i",
+      "word": "losfruitfreebrazil",
+      "correct": true,
+      "date": "2026-08-15T20:33:52.586Z",
+      "source": "discord"
+    },
+    {
+      "id": "msuv6wzkg5x17",
+      "gameId": "msuumh9dvoob7",
+      "playerName": "ZM 🏯",
+      "word": "nercolebest67doroquoicoubeh",
+      "correct": true,
+      "date": "2026-08-15T21:04:51.584Z",
+      "source": "discord"
+    },
+    {
+      "id": "msuwka9226ifs",
+      "gameId": "msuvjsnbtchxh",
+      "playerName": "NERCO92i",
+      "word": "wzmandsilverfoxforthegiveway67",
+      "correct": true,
+      "date": "2026-08-15T21:43:14.918Z",
+      "source": "discord"
+    },
+    {
+      "id": "msuxl41lnd67p",
+      "gameId": "msuwq76emf0dx",
+      "playerName": "Silver-fox",
+      "word": "moneypuggypetitpaffzm",
+      "correct": true,
+      "date": "2026-08-15T22:11:53.145Z",
+      "source": "discord"
+    },
+    {
+      "id": "msuy1x51cm8yq",
+      "gameId": "msuxsodd7fs0t",
+      "playerName": "ZM 🏯",
+      "word": "poursolverfixmontagnegrosboursin",
+      "correct": true,
+      "date": "2026-08-15T22:24:57.349Z",
+      "source": "discord"
+    },
+    {
+      "id": "msw2r0bdsnui0",
+      "gameId": "msw1xxjai08ig",
+      "playerName": "𝕃𝕒 𝔾𝕦𝕚🎸😈",
+      "word": "lesfruitetleslegumes67ivygugugaga",
+      "correct": true,
+      "date": "2026-08-16T17:24:12.505Z",
+      "source": "discord"
+    },
+    {
+      "id": "mt0c4ka30ego3",
+      "gameId": "mt0c4ev92pjd3",
+      "playerName": "RafiLeVrai",
+      "word": "test",
+      "correct": true,
+      "date": "2026-08-19T16:57:46.156Z",
+      "source": "discord"
+    },
+    {
+      "id": "mt3ehnkckruf6",
+      "gameId": "mt3eexqsdkm5p",
+      "playerName": "JSP 🤷",
+      "word": "lcapitanogullini67",
+      "correct": true,
+      "date": "2026-08-21T20:27:14.700Z",
+      "source": "discord"
+    },
+    {
+      "id": "mt96chy6tqne8",
+      "gameId": "mt968uz5fs1oe",
+      "playerName": "Aykoな愛🥥",
+      "word": "livy67",
+      "correct": true,
+      "date": "2026-08-25T21:25:54.270Z",
+      "source": "discord"
+    },
+    {
+      "id": "mv2fckn3lhlkp",
+      "gameId": "mv2eh24arrmfs",
+      "playerName": "Argh ⛏",
+      "word": "wnewserver7",
+      "correct": true,
+      "date": "2026-10-10T13:22:55.743Z",
+      "source": "discord"
+    },
+    {
+      "id": "mv2hasnrpvni0",
+      "gameId": "mv2fhqnf1rz0v",
+      "playerName": "RafiLeVrai",
+      "word": "67commuzaytos",
+      "correct": true,
+      "date": "2026-10-10T14:17:32.055Z",
+      "source": "discord"
+    }
+  ],
+  "config": {
+    "channelId": "1529236351449305199"
+  }
+}
