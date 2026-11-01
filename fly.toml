@@ -1,0 +1,23 @@
+# Configuration Fly.io pour CHEST GAME Bot & Panel
+app = "chest-game-bot"
+primary_region = "cdg" # Paris (ou "fra" pour Frankfurt)
+
+[build]
+
+[env]
+  PORT = "3000"
+  DB_PATH = "/data/chest_game.sqlite"
+
+# Montage du disque persistant gratuit (1 Go à 3 Go)
+[mounts]
+  source = "chest_data"
+  destination = "/data"
+
+# Configuration HTTP pour le panel web
+# IMPORTANT : auto_stop_machines = 'off' pour que le bot Discord tourne 24h/24 sans s'endormir !
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = 'off'
+  auto_start_machines = true
+  min_machines_running = 1

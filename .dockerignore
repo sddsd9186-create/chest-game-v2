@@ -1,0 +1,8 @@
+node_modules
+.git
+.env
+.env.*
+*.sqlite*
+data.backup.*.json
+lang.backup.*.json
+logs/

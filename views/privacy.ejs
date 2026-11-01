@@ -1,66 +1,63 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Politique de Confidentialité - CHEST GAME</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Privacy Policy - CHEST GAME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { background-color: #0a0c10; color: #f3f4f6; font-family: 'Outfit', sans-serif; line-height: 1.7; padding: 3rem 1.5rem; }
-        .container { max-width: 860px; margin: 0 auto; background: #12151d; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 3rem; }
-        h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; color: #fff; }
-        .meta { color: #9ca3af; font-size: 0.9rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1rem; }
-        h2 { font-size: 1.35rem; font-weight: 700; margin: 2rem 0 0.75rem; color: #00f2fe; }
-        p, ul { color: #d1d5db; margin-bottom: 1rem; font-size: 1rem; }
+        body { background-color: #090a0f; color: #f8fafc; font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.7; padding: 3.5rem 1.5rem; }
+        .container { max-width: 880px; margin: 0 auto; background: #10121a; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 3.5rem; }
+        h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 0.5rem; color: #fff; letter-spacing: -1px; }
+        .meta { color: #94a3b8; font-size: 0.95rem; margin-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1.25rem; }
+        h2 { font-size: 1.4rem; font-weight: 700; margin: 2.25rem 0 0.85rem; color: #38bdf8; }
+        p, ul { color: #cbd5e1; margin-bottom: 1.1rem; font-size: 1.02rem; }
         ul { padding-left: 1.5rem; }
-        li { margin-bottom: 0.5rem; }
-        a { color: #5865F2; text-decoration: none; }
+        li { margin-bottom: 0.6rem; }
+        a { color: #818cf8; text-decoration: none; font-weight: 600; }
         a:hover { text-decoration: underline; }
-        .back-link { display: inline-block; margin-bottom: 2rem; color: #a5b4fc; font-weight: 600; text-decoration: none; }
+        .back-link { display: inline-block; margin-bottom: 2rem; color: #38bdf8; font-weight: 700; text-decoration: none; }
     </style>
 </head>
 <body>
     <div class="container">
-        <a href="/" class="back-link">← Retour à l'accueil CHEST GAME</a>
-        <h1>Politique de Confidentialité</h1>
-        <div class="meta">Dernière mise à jour : 1er Novembre 2026 • Prêt pour la Certification Discord</div>
+        <a href="/" class="back-link">← Return to CHEST GAME Home</a>
+        <h1>Privacy Policy</h1>
+        <div class="meta">Effective Date: November 1, 2026 • Discord Certification Compliant</div>
 
-        <h2>1. Engagement de Confidentialité</h2>
-        <p>La protection de vos données personnelles est une priorité pour CHEST GAME. La présente politique détaille les informations que nous collectons, la façon dont nous les utilisons et vos droits.</p>
+        <h2>1. Commitment to Privacy</h2>
+        <p>Your privacy is paramount. This Privacy Policy details the exact data collected by <strong>CHEST GAME</strong>, the lawful purposes for which it is processed, and your data protection rights under GDPR and Discord Developer Guidelines.</p>
 
-        <h2>2. Données Collectées</h2>
+        <h2>2. Data We Collect</h2>
         <ul>
-            <li><strong>Identifiants Discord publics :</strong> ID de serveur (Guild ID), ID de salon (Channel ID) et ID d'utilisateur (User ID), nom d'utilisateur et pseudonyme.</li>
-            <li><strong>Messages de devinette :</strong> Contenu textuel des messages envoyés dans les salons où une partie CHEST GAME est active, dans le seul but de vérifier si le mot secret correspond. Aucun message privé (DM) ni message hors salon de jeu n'est conservé.</li>
-            <li><strong>Statistiques de jeu :</strong> Date de victoire, mot trouvé, récompense associée et nombre de tentatives pour le tableau des gagnants (/winners).</li>
-            <li><strong>Données de Session Web (OAuth2) :</strong> Identifiant Discord et liste des serveurs où l'utilisateur dispose de la permission Administrateur, stockés temporairement pour gérer l'activation des licences.</li>
+            <li><strong>Public Discord Identifiers:</strong> Guild IDs, Channel IDs, User IDs, and display usernames required to associate game sessions with servers and recognize players.</li>
+            <li><strong>Guess Content in Active Channels:</strong> Real-time message content sent specifically within channels hosting active games, strictly used to evaluate correctness against the target word. Private Messages (DMs) and non-game channels are never processed or retained.</li>
+            <li><strong>Gameplay Statistics:</strong> Timestamp of victories, winning words, rewards, and attempt counts to populate the <code>/winners</code> leaderboards and enforce maximum attempt caps.</li>
+            <li><strong>Web Authentication Data (OAuth2):</strong> User IDs and guild administrative permissions retrieved temporarily upon OAuth2 login to authenticate server licensing management.</li>
         </ul>
 
-        <h2>3. Utilisation des Données</h2>
-        <p>Les données collectées sont strictement nécessaires pour :</p>
+        <h2>3. Lawful Basis & Use of Information</h2>
+        <p>All data is processed strictly to provide core features:</p>
         <ul>
-            <li>Détecter les bonnes réponses et attribuer la victoire en temps réel.</li>
-            <li>Assurer le respect du nombre maximum de tentatives par joueur.</li>
-            <li>Sauvegarder la langue configurée par serveur.</li>
-            <li>Vérifier l'activation et la validité des licences de serveur.</li>
+            <li>Validating participant guesses and granting instant victory embeds.</li>
+            <li>Maintaining guild language preferences (<code>/language</code>).</li>
+            <li>Enforcing server licensing tiers and preventing duplicate claims.</li>
         </ul>
 
-        <h2>4. Non-Partage & Sécurité</h2>
+        <h2>4. Data Sharing & Security</h2>
         <ul>
-            <li><strong>Aucune vente de données :</strong> Vos données ne sont jamais vendues, louées ou cédées à des annonceurs ou des tiers.</li>
-            <li><strong>Sécurité du stockage :</strong> Les données sont hébergées sur une base SQLite chiffrée sur disque persistant sécurisé.</li>
-            <li><strong>Aucun secret en clair :</strong> Tous les identifiants et tokens transitent par variables d'environnement sécurisées.</li>
+            <li><strong>Zero Commercial Monetization of Data:</strong> We never sell, rent, or distribute personal data to advertisers, analytics brokers, or third parties.</li>
+            <li><strong>Encrypted Persistence:</strong> All persistent state is stored in an encrypted SQLite database on secure volume storage.</li>
+            <li><strong>No Plaintext Secrets:</strong> All API tokens and credentials are encrypted and stored in environment variables.</li>
         </ul>
 
-        <h2>5. Conservation & Suppression des Données</h2>
-        <p>Conformément au RGPD et aux exigences de Discord pour les bots certifiés :</p>
-        <ul>
-            <li>Les tentatives de jeu sont purgées automatiquement avec les jeux terminés.</li>
-            <li>Tout propriétaire de serveur peut demander la suppression complète des données associées à son serveur (parties, victoires, statistiques) en contactant le support.</li>
-        </ul>
+        <h2>5. Data Retention & Deletion</h2>
+        <p>In adherence to Discord Developer terms, completed game session logs are automatically expunged. Server owners may request the complete deletion of their guild data at any time by contacting our support team.</p>
 
-        <h2>6. Vos Droits & Contact</h2>
-        <p>Vous disposez d'un droit d'accès, de rectification et de suppression de vos données personnelles. Pour exercer ces droits, rejoignez notre serveur officiel ou contactez l'équipe : <a href="https://discord.gg/jXTr8ayCMq" target="_blank">discord.gg/jXTr8ayCMq</a>.</p>
+        <h2>6. Contact</h2>
+        <p>For data privacy requests or technical inquiries, join our official server: <a href="https://discord.gg/jXTr8ayCMq" target="_blank">discord.gg/jXTr8ayCMq</a>.</p>
     </div>
 </body>
 </html>

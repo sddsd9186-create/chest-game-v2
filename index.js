@@ -3035,6 +3035,17 @@ app.get('/', (req, res) => {
     res.render('index', { inviteUrl });
 });
 
+// Redirections d'installation personnalisée (Custom Install URL pour certification Discord)
+app.get('/invite', (req, res) => {
+    const inviteUrl = `https://discord.com/oauth2/authorize?client_id=${CLIENT_ID}&permissions=8&scope=bot%20applications.commands`;
+    res.redirect(inviteUrl);
+});
+
+app.get('/install', (req, res) => {
+    const inviteUrl = `https://discord.com/oauth2/authorize?client_id=${CLIENT_ID}&permissions=8&scope=bot%20applications.commands`;
+    res.redirect(inviteUrl);
+});
+
 app.get('/terms', (req, res) => {
     res.render('terms');
 });
@@ -3247,7 +3258,7 @@ app.post('/admin/activate-server', requireAdmin, (req, res) => {
 // ============================================================
 //  LANCEMENT DU SERVEUR WEB & CONNEXION DU BOT DISCORD
 // ============================================================
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
     console.log(`🌐 Panel Web CHEST GAME démarré sur le port ${PORT}`);
     console.log(`🔗 URL du Panel : ${BASE_URL}`);
     console.log(`🔗 Dashboard : ${BASE_URL}/dashboard`);
