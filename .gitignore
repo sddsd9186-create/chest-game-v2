@@ -1,0 +1,35 @@
+# Dépendances Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environnement et secrets (JAMAIS sur GitHub)
+.env
+.env.local
+.env.production
+
+# Base de données SQLite et verrous
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+chest_game.sqlite
+sessions.sqlite
+
+# Données locales et sauvegardes de migration (migrées automatiquement vers SQLite)
+data.json
+lang.json
+data.backup.*.json
+lang.backup.*.json
+
+# Logs
+logs/
+*.log
+
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

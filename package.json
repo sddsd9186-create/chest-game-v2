@@ -1,0 +1,26 @@
+{
+  "name": "chest-game-bot",
+  "version": "2.0.0",
+  "description": "CHEST GAME - Bot Discord et Panel Web d'administration et de monétisation",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "connect-sqlite3": "^0.9.13",
+    "cors": "^2.8.5",
+    "discord.js": "^14.17.3",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

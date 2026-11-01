@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHEST GAME - Bot Discord & Panel Officiel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0a0c10;
+            --bg-surface: #12151d;
+            --bg-card: rgba(22, 27, 38, 0.85);
+            --border-card: rgba(255, 255, 255, 0.08);
+            --primary: #5865F2;
+            --primary-hover: #4752c4;
+            --accent: #00f2fe;
+            --accent-grad: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --hero-grad: linear-gradient(135deg, #5865F2 0%, #8b5cf6 50%, #ec4899 100%);
+            --success: #22c55e;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(88, 101, 242, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 70%, rgba(236, 72, 153, 0.12) 0%, transparent 45%);
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-card);
+            backdrop-filter: blur(12px);
+            background: rgba(10, 12, 16, 0.75);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            background: var(--accent-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .btn-discord {
+            background: var(--primary);
+            color: #fff;
+            padding: 0.65rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 14px rgba(88, 101, 242, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-discord:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(88, 101, 242, 0.5);
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: 5rem auto 4rem;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .badge-hero {
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            background: rgba(88, 101, 242, 0.15);
+            border: 1px solid rgba(88, 101, 242, 0.3);
+            border-radius: 999px;
+            color: #a5b4fc;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .highlight {
+            background: var(--hero-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.6;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-card);
+            color: #fff;
+            padding: 0.75rem 1.6rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .features {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(8px);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(88, 101, 242, 0.4);
+        }
+
+        .feature-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border-card);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: #080a0e;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span>🎁 CHEST GAME</span>
+            </a>
+            <div class="nav-links">
+                <a href="/terms">CGU</a>
+                <a href="/privacy">Confidentialité</a>
+                <% if (user) { %>
+                    <a href="/dashboard" class="btn-discord">📊 Dashboard (<%= user.username %>)</a>
+                    <% if (isOwner) { %>
+                        <a href="/admin" class="btn-secondary" style="border-color: #ec4899;">👑 Admin</a>
+                    <% } %>
+                    <a href="/logout" style="color: #ef4444;">Déconnexion</a>
+                <% } else { %>
+                    <a href="/auth/login" class="btn-discord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                        Connexion Discord
+                    </a>
+                <% } %>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="badge-hero">🚀 VERSION 2.0 • MONÉTISATION & PANEL INTÉGRÉ</div>
+            <h1>Le Jeu de Devinettes Ultime pour <span class="highlight">Discord</span></h1>
+            <p>Animez votre communauté avec des coffres secrets, des récompenses personnalisées et des indices en temps réel. Simple à installer, entièrement traduisible et sécurisé.</p>
+            <div class="hero-actions">
+                <a href="<%= inviteUrl %>" target="_blank" class="btn-discord" style="font-size: 1.05rem; padding: 0.85rem 1.8rem;">
+                    ➕ Ajouter le Bot à Discord
+                </a>
+                <a href="/dashboard" class="btn-secondary" style="font-size: 1.05rem; padding: 0.85rem 1.8rem;">
+                    ⚙️ Activer un Serveur
+                </a>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3>Devinettes & Coffres</h3>
+                <p>Définissez un mot secret, une récompense (Nitro, argent, rôles), et laissez vos membres s'affronter pour trouver la bonne réponse.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Indices Intelligents</h3>
+                <p>Génération automatique d'indices calculés (nombre de voyelles, longueur, lettres de départ, rimes) ou indices personnalisés par l'admin.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3>20 Langues Complètes</h3>
+                <p>Support complet de 20 langues avec détection par serveur (/language). Chaque joueur interagit dans sa propre langue.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Persistance SQLite</h3>
+                <p>Migration automatique sans perte de vos jeux, gagnants et tentatives avec stockage haute fidélité prêt pour Render.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/terms">Conditions Générales d'Utilisation (CGU)</a>
+            <a href="/privacy">Politique de Confidentialité</a>
+            <a href="https://discord.gg/jXTr8ayCMq" target="_blank">Support Discord</a>
+        </div>
+        <p>© 2026 CHEST GAME. Propulsé par RAFILEVRAI & ZM. Prêt pour la certification Discord.</p>
+    </footer>
+</body>
+</html>

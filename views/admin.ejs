@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHEST GAME - Panel Administrateur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0a0c10;
+            --bg-card: rgba(22, 27, 38, 0.95);
+            --border-card: rgba(255, 255, 255, 0.08);
+            --primary: #5865F2;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background-color: var(--bg-base); color: var(--text-main); min-height: 100vh; padding-bottom: 4rem; }
+
+        header {
+            border-bottom: 1px solid var(--border-card);
+            background: rgba(10, 12, 16, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 14px;
+            padding: 1.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.35rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .forms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 1.75rem;
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            color: var(--text-muted);
+        }
+
+        .input-text {
+            width: 100%;
+            background: #0f121a;
+            border: 1px solid var(--border-card);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+
+        .input-text:focus { outline: none; border-color: var(--primary); }
+
+        .btn-submit {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            width: 100%;
+            transition: opacity 0.2s;
+        }
+
+        .btn-submit:hover { opacity: 0.9; }
+
+        .table-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: #0f121a;
+            padding: 1rem 1.25rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .key-badge {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(88, 101, 242, 0.15);
+            color: #a5b4fc;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            display: inline-block;
+        }
+
+        .status-valid { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+        .status-expired { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+        .status-full { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        .alert-success { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.3); color: #86efac; }
+        .alert-error { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="/" style="text-decoration: none; color: #fff; font-weight: 800; font-size: 1.25rem;">
+                    🎁 CHEST GAME
+                </a>
+                <span style="background: rgba(236, 72, 153, 0.2); color: #f472b6; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700;">PANEL ADMIN</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1.25rem;">
+                <a href="/dashboard" style="color: var(--text-muted); text-decoration: none;">Dashboard</a>
+                <a href="/logout" style="color: #ef4444; text-decoration: none;">Déconnexion</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 1.5rem;">Administration & Licences</h1>
+
+        <% if (message) { %>
+            <div class="alert alert-<%= messageType === 'success' ? 'success' : 'error' %>">
+                <%= message %>
+            </div>
+        <% } %>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Serveurs Activés</div>
+                <div class="stat-value"><%= stats.activatedServers %></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Licences Totales</div>
+                <div class="stat-value"><%= stats.totalLicenses %></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Jeux Actifs</div>
+                <div class="stat-value"><%= stats.activeGames %></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Gagnants Enregistrés</div>
+                <div class="stat-value"><%= stats.totalWinners %></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Tentatives Totales</div>
+                <div class="stat-value"><%= stats.totalGuesses %></div>
+            </div>
+        </div>
+
+        <div class="forms-grid">
+            <!-- Formulaire 1 : Génération de Licence -->
+            <div class="card">
+                <h2>🔑 Générer une Clé de Licence</h2>
+                <p>Créez une clé au format <code>CHEST-XXXX-XXXX</code> avec un quota de serveurs et une date d'expiration.</p>
+                <form action="/admin/generate-key" method="POST">
+                    <div class="form-group">
+                        <label>Nombre Max de Serveurs :</label>
+                        <input type="number" name="maxServers" class="input-text" value="1" min="1" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Durée de validité (en jours, 0 = à vie) :</label>
+                        <input type="number" name="durationDays" class="input-text" value="30" min="0" max="3650" required>
+                    </div>
+                    <button type="submit" class="btn-submit">⚡ Générer la Clé</button>
+                </form>
+            </div>
+
+            <!-- Formulaire 2 : NOUVEAU - Activation manuelle d'un serveur par ID -->
+            <div class="card" style="border-color: rgba(34, 197, 94, 0.3);">
+                <h2>⚡ Activation Rapide par ID Serveur</h2>
+                <p>Activez manuellement n'importe quel serveur Discord sans passer par le dashboard client.</p>
+                <form action="/admin/activate-server" method="POST">
+                    <div class="form-group">
+                        <label>ID du Serveur Discord (Guild ID) :</label>
+                        <input type="text" name="guildId" class="input-text" placeholder="Ex: 1524034534193102988" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Clé de Licence (ou laissez vide pour générer et lier automatiquement) :</label>
+                        <input type="text" name="key" class="input-text" placeholder="Ex: CHEST-XXXX-XXXX">
+                    </div>
+                    <button type="submit" class="btn-submit" style="background: var(--success);">✓ Activer Immédiatement le Serveur</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tableau des Clés de Licences -->
+        <div class="card" style="padding: 0; overflow: hidden;">
+            <div style="padding: 1.5rem; border-bottom: 1px solid var(--border-card);">
+                <h2 style="margin: 0;">📋 Liste des Clés de Licences</h2>
+            </div>
+            <div class="table-container" style="border: none; border-radius: 0;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Clé de Licence</th>
+                            <th>Serveurs Max</th>
+                            <th>Utilisés</th>
+                            <th>Serveurs Liés (Guild IDs)</th>
+                            <th>Expiration</th>
+                            <th>Créée le</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (licenses.length === 0) { %>
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 3rem;">Aucune licence générée pour le moment.</td>
+                            </tr>
+                        <% } else { %>
+                            <% licenses.forEach(lic => { %>
+                                <% 
+                                    const isExpired = lic.expires_at && lic.expires_at < Date.now();
+                                    const isFull = lic.used_servers >= lic.max_servers;
+                                %>
+                                <tr>
+                                    <td><span class="key-badge"><%= lic.key %></span></td>
+                                    <td><strong><%= lic.max_servers %></strong></td>
+                                    <td><strong><%= lic.used_servers %> / <%= lic.max_servers %></strong></td>
+                                    <td style="font-family: monospace; font-size: 0.8rem; color: #a5b4fc; max-width: 250px; overflow: hidden; text-overflow: ellipsis;">
+                                        <%= lic.activated_guilds || 'Aucun' %>
+                                    </td>
+                                    <td>
+                                        <% if (lic.expires_at) { %>
+                                            <%= new Date(lic.expires_at).toLocaleDateString('fr-FR') %>
+                                        <% } else { %>
+                                            <span style="color: #4ade80;">À vie (Permanent)</span>
+                                        <% } %>
+                                    </td>
+                                    <td><%= new Date(lic.created_at).toLocaleDateString('fr-FR') %></td>
+                                    <td>
+                                        <% if (isExpired) { %>
+                                            <span class="status-badge status-expired">Expirée</span>
+                                        <% } else if (isFull) { %>
+                                            <span class="status-badge status-full">Pleine</span>
+                                        <% } else { %>
+                                            <span class="status-badge status-valid">Active</span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

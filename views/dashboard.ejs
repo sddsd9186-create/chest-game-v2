@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHEST GAME - Dashboard Serveurs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0a0c10;
+            --bg-surface: #12151d;
+            --bg-card: rgba(22, 27, 38, 0.9);
+            --border-card: rgba(255, 255, 255, 0.08);
+            --primary: #5865F2;
+            --primary-hover: #4752c4;
+            --accent-grad: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background-color: var(--bg-base); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+
+        header {
+            border-bottom: 1px solid var(--border-card);
+            background: rgba(10, 12, 16, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.4rem 0.8rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-card);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+            width: 100%;
+        }
+
+        .page-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+        }
+        .alert-success { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.3); color: #86efac; }
+        .alert-error { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; }
+
+        .guilds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .guild-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            transition: border-color 0.2s;
+        }
+
+        .guild-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .guild-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .guild-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: #232734;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #a5b4fc;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .guild-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+        .guild-info h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 240px;
+        }
+
+        .guild-id {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .status-row {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .badge-success { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+        .badge-danger { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .badge-info { background: rgba(88, 101, 242, 0.15); color: #818cf8; border: 1px solid rgba(88, 101, 242, 0.3); }
+
+        .activation-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .input-key {
+            flex: 1;
+            background: #0f121a;
+            border: 1px solid var(--border-card);
+            border-radius: 8px;
+            padding: 0.65rem 0.85rem;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .input-key:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn-activate {
+            background: var(--success);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.65rem 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-activate:hover { opacity: 0.9; }
+
+        .btn-invite {
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            padding: 0.65rem 1rem;
+            font-weight: 600;
+            text-align: center;
+            display: block;
+            transition: background 0.2s;
+        }
+
+        .btn-invite:hover { background: var(--primary-hover); }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-card);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" style="text-decoration: none; color: #fff; font-weight: 800; font-size: 1.25rem;">
+                🎁 CHEST GAME
+            </a>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <% if (isOwner) { %>
+                    <a href="/admin" style="color: #ec4899; text-decoration: none; font-weight: 700;">👑 Panel Admin</a>
+                <% } %>
+                <div class="user-pill">
+                    <img class="user-avatar" src="<%= userAvatar %>" alt="Avatar">
+                    <span><%= user.username %></span>
+                </div>
+                <a href="/logout" style="color: #ef4444; text-decoration: none; font-weight: 500;">Déconnexion</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-title">
+            <div>
+                <h1>Mes Serveurs Discord</h1>
+                <p style="color: var(--text-muted); margin-top: 0.3rem;">Activez vos serveurs avec une clé de licence pour débloquer toutes les commandes du bot.</p>
+            </div>
+        </div>
+
+        <% if (message) { %>
+            <div class="alert alert-<%= messageType === 'success' ? 'success' : 'error' %>">
+                <span><%= message %></span>
+            </div>
+        <% } %>
+
+        <% if (guilds.length === 0) { %>
+            <div class="empty-state">
+                <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Aucun serveur administrable trouvé</h3>
+                <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 1.5rem;">Vous devez posséder la permission <strong>Administrateur</strong> sur un serveur Discord pour pouvoir l'activer avec CHEST GAME.</p>
+                <a href="https://discord.com" target="_blank" class="btn-invite" style="display: inline-block;">Ouvrir Discord</a>
+            </div>
+        <% } else { %>
+            <div class="guilds-grid">
+                <% guilds.forEach(g => { %>
+                    <div class="guild-card">
+                        <div class="guild-header">
+                            <div class="guild-icon">
+                                <% if (g.icon) { %>
+                                    <img src="https://cdn.discordapp.com/icons/<%= g.id %>/<%= g.icon %>.png?size=128" alt="<%= g.name %>">
+                                <% } else { %>
+                                    <%= g.name.charAt(0) %>
+                                <% } %>
+                            </div>
+                            <div class="guild-info">
+                                <h3><%= g.name %></h3>
+                                <div class="guild-id"><%= g.id %></div>
+                            </div>
+                        </div>
+
+                        <div class="status-row">
+                            <% if (g.botPresent) { %>
+                                <span class="badge badge-success">✓ Bot Présent</span>
+                            <% } else { %>
+                                <span class="badge badge-danger">✗ Bot Absent</span>
+                            <% } %>
+
+                            <% if (g.activated) { %>
+                                <span class="badge badge-success">★ Serveur Activé</span>
+                            <% } else { %>
+                                <span class="badge badge-danger">○ Non Activé</span>
+                            <% } %>
+                        </div>
+
+                        <% if (!g.botPresent) { %>
+                            <a href="https://discord.com/oauth2/authorize?client_id=<%= clientId %>&permissions=8&scope=bot%20applications.commands&guild_id=<%= g.id %>" target="_blank" class="btn-invite">
+                                ➕ Ajouter le bot au serveur
+                            </a>
+                        <% } %>
+
+                        <% if (!g.activated) { %>
+                            <form action="/activate" method="POST">
+                                <input type="hidden" name="guildId" value="<%= g.id %>">
+                                <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.35rem;">Clé de licence :</label>
+                                <div class="activation-form">
+                                    <input type="text" name="key" class="input-key" placeholder="CHEST-XXXX-XXXX" required>
+                                    <button type="submit" class="btn-activate">Activer</button>
+                                </div>
+                            </form>
+                        <% } else { %>
+                            <div style="background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.2); border-radius: 8px; padding: 0.75rem; font-size: 0.85rem; color: #86efac;">
+                                ✅ Serveur prêt ! Commandes débloquées (/creategame, /hint, /price, etc.)
+                            </div>
+                        <% } %>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
