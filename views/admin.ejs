@@ -231,6 +231,29 @@
             </div>
         <% } %>
 
+        <!-- Release Soon / Maintenance Mode Switch Card -->
+        <div class="card" style="margin-bottom: 2rem; border-color: <%= isReleaseSoon ? 'rgba(239, 68, 68, 0.45)' : 'rgba(34, 197, 94, 0.3)' %>; background: <%= isReleaseSoon ? 'rgba(239, 68, 68, 0.05)' : 'rgba(18, 21, 31, 0.9)' %>;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.25rem;">
+                <div style="max-width: 720px;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.4rem;">
+                        <h2 style="margin: 0; font-size: 1.35rem; font-weight: 700;">🚀 Release Soon / Launch Mode</h2>
+                        <span style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: <%= isReleaseSoon ? 'rgba(239, 68, 68, 0.2)' : 'rgba(34, 197, 94, 0.2)' %>; color: <%= isReleaseSoon ? '#f87171' : '#4ade80' %>; border: 1px solid <%= isReleaseSoon ? 'rgba(239, 68, 68, 0.4)' : 'rgba(34, 197, 94, 0.4)' %>;">
+                            <span style="width: 8px; height: 8px; border-radius: 50%; background: <%= isReleaseSoon ? '#ef4444' : '#22c55e' %>; box-shadow: 0 0 8px <%= isReleaseSoon ? '#ef4444' : '#22c55e' %>;"></span>
+                            <%= isReleaseSoon ? 'ACTIVE (Visitors see "Release Soon")' : 'INACTIVE (Site is Live)' %>
+                        </span>
+                    </div>
+                    <p style="color: var(--text-muted); margin: 0; font-size: 0.92rem; line-height: 1.5;">
+                        When activated, all public site visitors (on <code>/</code>, <code>/dashboard</code>, etc.) will see the high-converting <strong>Release Soon</strong> page. Discord login and bot invite redirection (<code>/invite</code>) remain 100% operational. You can always access this admin panel.
+                    </p>
+                </div>
+                <form action="/admin/toggle-release-soon" method="POST" style="margin: 0;">
+                    <button type="submit" class="btn" style="background: <%= isReleaseSoon ? 'linear-gradient(135deg, #10b981, #059669)' : 'linear-gradient(135deg, #ef4444, #dc2626)' %>; color: #fff; font-weight: 700; padding: 0.8rem 1.6rem; border-radius: 12px; cursor: pointer; border: none; font-size: 0.95rem; box-shadow: 0 4px 14px <%= isReleaseSoon ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)' %>;">
+                        <%= isReleaseSoon ? '🟢 Make Site Live (Deactivate)' : '🔴 Turn ON "Release Soon" Mode' %>
+                    </button>
+                </form>
+            </div>
+        </div>
+
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-label">Activated Guilds</div>

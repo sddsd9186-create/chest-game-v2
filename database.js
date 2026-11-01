@@ -93,6 +93,11 @@ db.exec(`
         winners_count INTEGER DEFAULT 0,
         guesses_count INTEGER DEFAULT 0
     );
+
+    CREATE TABLE IF NOT EXISTS settings (
+        key TEXT PRIMARY KEY,
+        value TEXT
+    );
 `);
 
 // ============================================================
@@ -571,6 +576,35 @@ function getStats() {
     };
 }
 
+
+// ============================================================
+//  GESTION DES PARAMÈTRES GLOBAUX & MODE "RELEASE SOON"
+// ============================================================
+function getSetting(key, defaultValue = null) {
+    try {
+        const row = db.prepare('SELECT value FROM settings WHERE key = ?').get(key);
+        return row ? row.value : defaultValue;
+    } catch (e) {
+        return defaultValue;
+    }
+}
+
+function setSetting(key, value) {
+    db.prepare(`
+        INSERT INTO settings (key, value)
+        VALUES (?, ?)
+        ON CONFLICT(key) DO UPDATE SET value = excluded.value
+    `).run(key, String(value));
+}
+
+function isReleaseSoonMode() {
+    return getSetting('release_soon_mode', 'false') === 'true';
+}
+
+function setReleaseSoonMode(enabled) {
+    setSetting('release_soon_mode', enabled ? 'true' : 'false');
+}
+
 module.exports = {
     db,
     isGuildActivated,
@@ -593,5 +627,9 @@ module.exports = {
     addWinner,
     getWinners,
     getPlayerWinsCount,
-    getStats
+    getStats,
+    getSetting,
+    setSetting,
+    isReleaseSoonMode,
+    setReleaseSoonMode
 };

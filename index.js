@@ -3028,6 +3028,47 @@ app.use((req, res, next) => {
 });
 
 // ------------------------------------------------------------
+//  MIDDLEWARE DU MODE "RELEASE SOON" (LANCEMENT / MAINTENANCE)
+// ------------------------------------------------------------
+app.use((req, res, next) => {
+    // Si le mode Release Soon n'est pas activé, continuer normalement
+    if (!db.isReleaseSoonMode()) {
+        return next();
+    }
+
+    const path = req.path;
+
+    // Routes toujours autorisées :
+    // 1. Panel Admin & actions admin
+    if (path.startsWith('/admin')) {
+        return next();
+    }
+
+    // 2. Authentification Discord (Login, Callback, Logout)
+    if (path.startsWith('/auth') || path === '/logout') {
+        return next();
+    }
+
+    // 3. Liens d'invitation et d'installation personnalisée Discord
+    if (path === '/invite' || path === '/install') {
+        return next();
+    }
+
+    // 4. Pages légales indispensables pour la certification Discord
+    if (path === '/terms' || path === '/privacy') {
+        return next();
+    }
+
+    // Pour toutes les autres pages (y compris '/' et '/dashboard') : afficher la page RELEASE SOON
+    const inviteUrl = `https://discord.com/oauth2/authorize?client_id=${CLIENT_ID}&permissions=8&scope=bot%20applications.commands`;
+    return res.render('release-soon', {
+        inviteUrl,
+        user: req.session.user || null,
+        isOwner: req.session.user ? isOwner(req.session.user.id) : false
+    });
+});
+
+// ------------------------------------------------------------
 //  ROUTES PUBLIQUES ET LÉGALES (CERTIFICATION DISCORD)
 // ------------------------------------------------------------
 app.get('/', (req, res) => {
@@ -3108,6 +3149,10 @@ app.get('/auth/callback', async (req, res) => {
             discriminator: userData.discriminator,
             guilds: Array.isArray(guildsData) ? guildsData : []
         };
+
+        if (db.isReleaseSoonMode() && isOwner(userData.id)) {
+            return res.redirect('/admin');
+        }
 
         res.redirect('/dashboard');
     } catch (err) {
@@ -3211,11 +3256,27 @@ function requireAdmin(req, res, next) {
 app.get('/admin', requireAdmin, (req, res) => {
     const stats = db.getStats();
     const licenses = db.getAllLicenses();
+    const isReleaseSoon = db.isReleaseSoonMode();
 
     res.render('admin', {
         stats,
-        licenses
+        licenses,
+        isReleaseSoon
     });
+});
+
+// Basculement du mode "Release Soon" (activable depuis le panel admin)
+app.post('/admin/toggle-release-soon', requireAdmin, (req, res) => {
+    const current = db.isReleaseSoonMode();
+    const newState = !current;
+    db.setReleaseSoonMode(newState);
+
+    req.session.flashMessage = newState
+        ? 'Mode "Release Soon" ACTIVÉ avec succès ! Toutes les pages publiques affichent désormais la page de lancement (les logins Discord et invitations bot restent fonctionnels).'
+        : 'Mode "Release Soon" DÉSACTIVÉ avec succès ! Le site et le dashboard sont de nouveau 100% accessibles au public.';
+    req.session.flashType = 'success';
+
+    res.redirect('/admin');
 });
 
 // Génération d'une nouvelle clé de licence par l'administrateur
