@@ -382,6 +382,17 @@ function getAllLicenses() {
 }
 
 /**
+ * Supprime une clé de licence et révoque les serveurs qui étaient activés avec cette clé
+ */
+function deleteLicense(key) {
+    if (!key) return false;
+    const cleanKey = key.trim().toUpperCase();
+    db.prepare('DELETE FROM activated_servers WHERE license_key = ?').run(cleanKey);
+    const res = db.prepare('DELETE FROM licenses WHERE key = ?').run(cleanKey);
+    return res.changes > 0;
+}
+
+/**
  * Retourne l'activation pour un serveur spécifique
  */
 function getGuildActivation(guildId) {
@@ -464,6 +475,7 @@ function getAllActiveGames() {
 }
 
 function getAdminGames() {
+    const now = new Date().toISOString();
     return db.prepare(`
         SELECT 
             g.id, g.guild_id as guildId, g.channel_id as channelId, g.secret, g.clue, g.reward, 
@@ -472,9 +484,9 @@ function getAdminGames() {
             (SELECT COUNT(*) FROM guesses WHERE game_id = g.id) as totalGuesses,
             (SELECT COUNT(DISTINCT player_name) FROM guesses WHERE game_id = g.id) as uniquePlayers
         FROM games g
-        WHERE g.active = 1 AND g.completed = 0
+        WHERE g.active = 1 AND g.completed = 0 AND g.start <= ? AND g.end >= ?
         ORDER BY g.created_at DESC
-    `).all();
+    `).all(now, now);
 }
 
 function getGamesInChannel(channelId) {
@@ -624,6 +636,7 @@ module.exports = {
     isGuildActivated,
     activateGuild,
     generateLicense,
+    deleteLicense,
     getAllLicenses,
     getGuildActivation,
     getGuildLanguage,

@@ -30,6 +30,7 @@ const {
 } = require('discord.js');
 const express = require('express');
 const session = require('express-session');
+const SQLiteStore = require('connect-sqlite3')(session);
 const cors = require('cors');
 const path = require('path');
 const db = require('./database');
@@ -37,7 +38,7 @@ const db = require('./database');
 // ============================================================
 //  CONFIGURATION & SECRETS
 // ============================================================
-const TOKEN = process.env.DISCORD_TOKEN;
+const TOKEN = process.env.DISCORD_TOKEN || process.env.TOKEN;
 const CLIENT_ID = process.env.CLIENT_ID;
 const CLIENT_SECRET = process.env.CLIENT_SECRET;
 const PORT = process.env.PORT || 3000;
@@ -3005,14 +3006,28 @@ app.use(express.urlencoded({ extended: true }));
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-// Configuration des sessions utilisateur
+app.set('trust proxy', 1);
+
+// Dossier pour stocker la session persistante SQLite
+const dbDir = process.env.DB_PATH ? path.dirname(process.env.DB_PATH) : __dirname;
+const sessionStore = new SQLiteStore({
+    db: 'sessions.sqlite',
+    dir: dbDir,
+    concurrentDB: true
+});
+
+// Configuration des sessions utilisateur persistantes (30 jours)
 app.use(session({
+    store: sessionStore,
     secret: SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
+    rolling: true,
     cookie: {
-        maxAge: 7 * 24 * 60 * 60 * 1000, // 7 jours
-        secure: false // Passer à true si HTTPS strict derrière proxy
+        maxAge: 30 * 24 * 60 * 60 * 1000, // 30 jours
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: 'auto'
     }
 }));
 
@@ -3260,38 +3275,35 @@ app.get('/admin', requireAdmin, (req, res) => {
 
     const rawActiveGames = typeof db.getAdminGames === 'function' ? db.getAdminGames() : [];
     const now = new Date();
-    const activeGames = rawActiveGames.map(game => {
-        const guild = client.guilds.cache.get(game.guildId);
-        const channel = client.channels.cache.get(game.channelId);
+    // Ne garder QUE les parties réellement en cours (non terminées et non expirées)
+    const activeGames = rawActiveGames
+        .filter(game => new Date(game.end).getTime() > now.getTime())
+        .map(game => {
+            const guild = client.guilds.cache.get(game.guildId);
+            const channel = client.channels.cache.get(game.channelId);
 
-        const endDate = new Date(game.end);
-        const msRemaining = endDate.getTime() - now.getTime();
-        let timeRemainingStr = '';
-        let isExpired = false;
-
-        if (msRemaining <= 0) {
-            timeRemainingStr = 'Expiré';
-            isExpired = true;
-        } else {
+            const endDate = new Date(game.end);
+            const msRemaining = endDate.getTime() - now.getTime();
             const mins = Math.floor(msRemaining / (1000 * 60));
             const secs = Math.floor((msRemaining % (1000 * 60)) / 1000);
+            let timeRemainingStr = '';
+
             if (mins >= 60) {
                 const hours = Math.floor(mins / 60);
                 timeRemainingStr = `${hours}h ${mins % 60}m restant`;
             } else {
                 timeRemainingStr = `${mins}m ${secs}s restant`;
             }
-        }
 
-        return {
-            ...game,
-            guildName: guild ? guild.name : `Serveur (${game.guildId})`,
-            guildIcon: guild && typeof guild.iconURL === 'function' ? guild.iconURL() : null,
-            channelName: channel ? channel.name : `${game.channelId}`,
-            timeRemainingStr,
-            isExpired
-        };
-    });
+            return {
+                ...game,
+                guildName: guild ? guild.name : `Serveur (${game.guildId})`,
+                guildIcon: guild && typeof guild.iconURL === 'function' ? guild.iconURL() : null,
+                channelName: channel ? channel.name : `${game.channelId}`,
+                timeRemainingStr,
+                isExpired: false
+            };
+        });
 
     res.render('admin', {
         stats,
@@ -3309,6 +3321,27 @@ app.post('/admin/end-game', requireAdmin, (req, res) => {
         req.session.flashMessage = `Partie (${gameId}) arrêtée manuellement avec succès.`;
         req.session.flashType = 'success';
     }
+    res.redirect('/admin');
+});
+
+// Suppression d'une clé de licence et révocation des serveurs associés
+app.post('/admin/delete-license', requireAdmin, (req, res) => {
+    const { key } = req.body;
+    if (!key) {
+        req.session.flashMessage = 'Clé invalide.';
+        req.session.flashType = 'error';
+        return res.redirect('/admin');
+    }
+
+    const success = db.deleteLicense(key);
+    if (success) {
+        req.session.flashMessage = `Clé ${key} supprimée définitivement (serveurs associés révoqués).`;
+        req.session.flashType = 'success';
+    } else {
+        req.session.flashMessage = `Impossible de supprimer la clé ${key}.`;
+        req.session.flashType = 'error';
+    }
+
     res.redirect('/admin');
 });
 

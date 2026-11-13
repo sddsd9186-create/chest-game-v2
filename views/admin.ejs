@@ -496,12 +496,13 @@
                             <th>Expiration</th>
                             <th>Created Date</th>
                             <th>Status</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         <% if (licenses.length === 0) { %>
                             <tr>
-                                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 3rem;">No license keys generated yet.</td>
+                                <td colspan="8" style="text-align: center; color: var(--text-muted); padding: 3rem;">No license keys generated yet.</td>
                             </tr>
                         <% } else { %>
                             <% licenses.forEach(lic => { %>
@@ -532,6 +533,12 @@
                                         <% } else { %>
                                             <span class="status-badge status-valid">Active</span>
                                         <% } %>
+                                    </td>
+                                    <td>
+                                        <form action="/admin/delete-license" method="POST" style="margin: 0;" onsubmit="return confirm('Confirmer la suppression définitive de la clé <%= lic.key %> et la révocation des serveurs associés ?');">
+                                            <input type="hidden" name="key" value="<%= lic.key %>">
+                                            <button type="submit" class="btn-stop" style="padding: 0.35rem 0.75rem;">🗑️ Delete</button>
+                                        </form>
                                     </td>
                                 </tr>
                             <% }) %>
