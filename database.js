@@ -463,6 +463,20 @@ function getAllActiveGames() {
     `).all(now, now);
 }
 
+function getAdminGames() {
+    return db.prepare(`
+        SELECT 
+            g.id, g.guild_id as guildId, g.channel_id as channelId, g.secret, g.clue, g.reward, 
+            g.image_url as imageUrl, g.start, g.end, g.max_attempts as maxAttempts, 
+            g.active, g.completed, g.created_by as createdBy, g.created_at as createdAt,
+            (SELECT COUNT(*) FROM guesses WHERE game_id = g.id) as totalGuesses,
+            (SELECT COUNT(DISTINCT player_name) FROM guesses WHERE game_id = g.id) as uniquePlayers
+        FROM games g
+        WHERE g.active = 1 AND g.completed = 0
+        ORDER BY g.created_at DESC
+    `).all();
+}
+
 function getGamesInChannel(channelId) {
     return db.prepare(`
         SELECT 
@@ -617,6 +631,7 @@ module.exports = {
     createGame,
     getActiveGamesInChannel,
     getAllActiveGames,
+    getAdminGames,
     getGamesInChannel,
     getGameById,
     deleteGame,

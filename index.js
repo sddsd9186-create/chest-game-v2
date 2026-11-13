@@ -3258,11 +3258,58 @@ app.get('/admin', requireAdmin, (req, res) => {
     const licenses = db.getAllLicenses();
     const isReleaseSoon = db.isReleaseSoonMode();
 
+    const rawActiveGames = typeof db.getAdminGames === 'function' ? db.getAdminGames() : [];
+    const now = new Date();
+    const activeGames = rawActiveGames.map(game => {
+        const guild = client.guilds.cache.get(game.guildId);
+        const channel = client.channels.cache.get(game.channelId);
+
+        const endDate = new Date(game.end);
+        const msRemaining = endDate.getTime() - now.getTime();
+        let timeRemainingStr = '';
+        let isExpired = false;
+
+        if (msRemaining <= 0) {
+            timeRemainingStr = 'Expiré';
+            isExpired = true;
+        } else {
+            const mins = Math.floor(msRemaining / (1000 * 60));
+            const secs = Math.floor((msRemaining % (1000 * 60)) / 1000);
+            if (mins >= 60) {
+                const hours = Math.floor(mins / 60);
+                timeRemainingStr = `${hours}h ${mins % 60}m restant`;
+            } else {
+                timeRemainingStr = `${mins}m ${secs}s restant`;
+            }
+        }
+
+        return {
+            ...game,
+            guildName: guild ? guild.name : `Serveur (${game.guildId})`,
+            guildIcon: guild && typeof guild.iconURL === 'function' ? guild.iconURL() : null,
+            channelName: channel ? channel.name : `${game.channelId}`,
+            timeRemainingStr,
+            isExpired
+        };
+    });
+
     res.render('admin', {
         stats,
         licenses,
-        isReleaseSoon
+        isReleaseSoon,
+        activeGames
     });
+});
+
+// Arrêt forcé d'une partie en cours depuis le panel admin
+app.post('/admin/end-game', requireAdmin, (req, res) => {
+    const { gameId } = req.body;
+    if (gameId) {
+        db.completeGame(gameId);
+        req.session.flashMessage = `Partie (${gameId}) arrêtée manuellement avec succès.`;
+        req.session.flashType = 'success';
+    }
+    res.redirect('/admin');
 });
 
 // Basculement du mode "Release Soon" (activable depuis le panel admin)
