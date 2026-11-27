@@ -372,6 +372,124 @@
             </div>
         </div>
 
+        <!-- SEND BOT MESSAGE / ANNOUNCEMENT SECTION -->
+        <div class="card" style="margin-bottom: 2.5rem; border-color: rgba(147, 51, 234, 0.35); background: rgba(147, 51, 234, 0.03);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+                <div>
+                    <h2 style="margin: 0; font-size: 1.35rem; color: #fff;">
+                        📢 Send Bot Message / Announcement
+                    </h2>
+                    <p style="margin: 0.3rem 0 0 0; color: var(--text-muted); font-size: 0.92rem;">
+                        Envoyer un message ou une annonce depuis le bot dans le serveur et salon de votre choix (format Standard ou Embed riche).
+                    </p>
+                </div>
+                <span class="status-badge" style="background: rgba(147, 51, 234, 0.15); color: #c084fc; border: 1px solid rgba(147, 51, 234, 0.3);">
+                    Discord Sender
+                </span>
+            </div>
+
+            <form action="/admin/send-message" method="POST" id="sendMessageForm">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem;">
+                    <!-- Choix du serveur -->
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>1. Choisir le Serveur Discord :</label>
+                        <select id="guildSelect" class="input-text" onchange="updateChannels()">
+                            <option value="">-- Sélectionner un serveur (<%= botGuilds ? botGuilds.length : 0 %> connectés) --</option>
+                            <% if (botGuilds && botGuilds.length > 0) { %>
+                                <% botGuilds.forEach(g => { %>
+                                    <option value="<%= g.id %>"><%= g.name %> (<%= g.id %>)</option>
+                                <% }) %>
+                            <% } %>
+                        </select>
+                    </div>
+
+                    <!-- Choix du salon -->
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>2. Choisir le Salon Textuel :</label>
+                        <select id="channelSelect" name="channelId" class="input-text">
+                            <option value="">-- Sélectionnez d'abord un serveur --</option>
+                        </select>
+                    </div>
+
+                    <!-- ID Salon Manuel -->
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>Ou ID Manuel du Salon (si besoin) :</label>
+                        <input type="text" name="manualChannelId" class="input-text" placeholder="ex: 124567890123456789">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem;">
+                    <!-- Format du message -->
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>3. Format du Message :</label>
+                        <select name="messageType" id="messageTypeSelect" class="input-text" onchange="toggleMessageType()">
+                            <option value="normal">📝 Message Texte Standard (Simple)</option>
+                            <option value="embed" selected>✨ Discord Rich Embed (Stylisé)</option>
+                        </select>
+                    </div>
+
+                    <!-- Mention optionnelle -->
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>Mention Optionnelle :</label>
+                        <select name="mention" class="input-text">
+                            <option value="none">Aucune mention</option>
+                            <option value="here">@here</option>
+                            <option value="everyone">@everyone</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Zone Message Normal -->
+                <div id="normalBox" style="display: none; margin-bottom: 1.25rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>Contenu du Message Texte :</label>
+                        <textarea name="content" class="input-text" rows="5" placeholder="Tapez votre message ici... (Prend en charge le markdown Discord, liens, emojis)"></textarea>
+                    </div>
+                </div>
+
+                <!-- Zone Embed -->
+                <div id="embedBox" style="margin-bottom: 1.25rem; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border-card); border-radius: 14px; padding: 1.5rem;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                        <span style="font-weight: 700; color: #c084fc; font-size: 0.95rem;">Configuration de l'Embed Discord</span>
+                        <div style="display: flex; align-items: center; gap: 0.6rem;">
+                            <label style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Couleur :</label>
+                            <input type="color" name="color" value="#5865f2" style="background: none; border: none; width: 32px; height: 32px; cursor: pointer;">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>Titre de l'Embed (optionnel) :</label>
+                            <input type="text" name="title" class="input-text" placeholder="ex: 🎁 Annonce Importante / Giveaways">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>Description / Texte de l'Embed (requis pour embed) :</label>
+                            <textarea name="description" class="input-text" rows="5" placeholder="Contenu principal de l'embed... Supporte **gras**, *italique*, [liens](https://...), emojis, retours à la ligne"></textarea>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>Grande Image URL (Bannière en bas, optionnel) :</label>
+                            <input type="url" name="imageUrl" class="input-text" placeholder="https://i.imgur.com/exemple.png">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>Miniature URL (Thumbnail en haut à droite, optionnel) :</label>
+                            <input type="url" name="thumbnailUrl" class="input-text" placeholder="https://i.imgur.com/icone.png">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>Texte de bas de page / Footer (optionnel) :</label>
+                            <input type="text" name="footer" class="input-text" placeholder="ex: CHEST GAME • Annonce Officielle">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" style="background: linear-gradient(135deg, #6366f1, #a855f7); font-size: 1rem; padding: 0.95rem 1.75rem;">
+                    🚀 Envoyer le Message dans le Salon
+                </button>
+            </form>
+        </div>
+
         <!-- ACTIVE GAMES IN PROGRESS SECTION -->
         <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 2.5rem; border-color: rgba(99, 102, 241, 0.35);">
             <div style="padding: 1.5rem; border-bottom: 1px solid var(--border-card); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; background: rgba(99, 102, 241, 0.04);">
@@ -548,5 +666,46 @@
             </div>
         </div>
     </div>
+
+    <script>
+        const botGuildsData = <%- JSON.stringify(botGuilds || []) %>;
+
+        function updateChannels() {
+            const guildSelect = document.getElementById('guildSelect');
+            const channelSelect = document.getElementById('channelSelect');
+            const selectedGuildId = guildSelect.value;
+            
+            channelSelect.innerHTML = '<option value="">-- Sélectionner un salon textuel --</option>';
+            if (!selectedGuildId) return;
+
+            const guild = botGuildsData.find(g => g.id === selectedGuildId);
+            if (guild && guild.channels && guild.channels.length > 0) {
+                guild.channels.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c.id;
+                    opt.textContent = '#' + c.name + ' (' + c.id + ')';
+                    channelSelect.appendChild(opt);
+                });
+            } else {
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.textContent = 'Aucun salon textuel accessible en cache';
+                channelSelect.appendChild(opt);
+            }
+        }
+
+        function toggleMessageType() {
+            const type = document.getElementById('messageTypeSelect').value;
+            const normalBox = document.getElementById('normalBox');
+            const embedBox = document.getElementById('embedBox');
+            if (type === 'embed') {
+                normalBox.style.display = 'none';
+                embedBox.style.display = 'block';
+            } else {
+                normalBox.style.display = 'block';
+                embedBox.style.display = 'none';
+            }
+        }
+    </script>
 </body>
 </html>

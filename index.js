@@ -3305,12 +3305,128 @@ app.get('/admin', requireAdmin, (req, res) => {
             };
         });
 
+    // Liste des serveurs et salons textuels où le bot est connecté pour l'envoi de messages
+    const botGuilds = client.guilds.cache.map(g => ({
+        id: g.id,
+        name: g.name,
+        icon: typeof g.iconURL === 'function' ? g.iconURL() : null,
+        channels: Array.from(g.channels.cache.values())
+            .filter(c => c && typeof c.isTextBased === 'function' && c.isTextBased())
+            .map(c => ({ id: c.id, name: c.name }))
+            .sort((a, b) => a.name.localeCompare(b.name))
+    })).sort((a, b) => a.name.localeCompare(b.name));
+
     res.render('admin', {
         stats,
         licenses,
         isReleaseSoon,
-        activeGames
+        activeGames,
+        botGuilds
     });
+});
+
+// Envoi d'un message / annonce par le bot dans un salon et serveur spécifique
+app.post('/admin/send-message', requireAdmin, async (req, res) => {
+    try {
+        const { 
+            channelId, 
+            manualChannelId, 
+            messageType, 
+            content, 
+            title, 
+            description, 
+            color, 
+            imageUrl, 
+            thumbnailUrl, 
+            footer,
+            mention 
+        } = req.body;
+
+        const targetChannelId = (manualChannelId || channelId || '').trim();
+
+        if (!targetChannelId) {
+            req.session.flashMessage = 'Veuillez sélectionner un salon ou renseigner un ID de salon Discord.';
+            req.session.flashType = 'error';
+            return res.redirect('/admin');
+        }
+
+        let channel = client.channels.cache.get(targetChannelId);
+        if (!channel) {
+            try {
+                channel = await client.channels.fetch(targetChannelId);
+            } catch (fetchErr) {
+                // Le bot n'a peut-être pas accès au salon
+            }
+        }
+
+        if (!channel || typeof channel.send !== 'function') {
+            req.session.flashMessage = `Salon introuvable (${targetChannelId}) ou le bot n'a pas la permission d'y envoyer des messages.`;
+            req.session.flashType = 'error';
+            return res.redirect('/admin');
+        }
+
+        let mentionPrefix = '';
+        if (mention === 'everyone') mentionPrefix = '@everyone\n';
+        else if (mention === 'here') mentionPrefix = '@here\n';
+
+        if (messageType === 'embed') {
+            const embedText = (description || content || '').trim();
+            if (!embedText && !title) {
+                req.session.flashMessage = 'Veuillez saisir au moins un titre ou une description pour l\'embed.';
+                req.session.flashType = 'error';
+                return res.redirect('/admin');
+            }
+
+            const embed = new EmbedBuilder();
+            if (title && title.trim()) embed.setTitle(title.trim());
+            if (embedText) embed.setDescription(embedText);
+            
+            let embedColor = 0x5865F2;
+            if (color) {
+                const cleanColor = color.replace('#', '');
+                const parsed = parseInt(cleanColor, 16);
+                if (!isNaN(parsed)) embedColor = parsed;
+            }
+            embed.setColor(embedColor);
+
+            if (imageUrl && imageUrl.trim().startsWith('http')) {
+                embed.setImage(imageUrl.trim());
+            }
+            if (thumbnailUrl && thumbnailUrl.trim().startsWith('http')) {
+                embed.setThumbnail(thumbnailUrl.trim());
+            }
+            if (footer && footer.trim()) {
+                embed.setFooter({ text: footer.trim() });
+            }
+            embed.setTimestamp();
+
+            await channel.send({
+                content: mentionPrefix ? mentionPrefix : undefined,
+                embeds: [embed]
+            });
+        } else {
+            const textContent = (content || description || '').trim();
+            if (!textContent) {
+                req.session.flashMessage = 'Veuillez renseigner le contenu du message texte.';
+                req.session.flashType = 'error';
+                return res.redirect('/admin');
+            }
+
+            await channel.send({
+                content: mentionPrefix ? `${mentionPrefix}${textContent}` : textContent
+            });
+        }
+
+        const serverName = channel.guild ? channel.guild.name : 'Serveur';
+        req.session.flashMessage = `Message envoyé avec succès dans #${channel.name || targetChannelId} sur ${serverName} !`;
+        req.session.flashType = 'success';
+    } catch (err) {
+        console.error('Erreur lors de l\'envoi du message admin :', err);
+        req.session.flashMessage = `Erreur lors de l'envoi du message : ${err.message}`;
+        req.session.flashType = 'error';
+    }
+
+    res.redirect('/admin');
 });
 
 // Arrêt forcé d'une partie en cours depuis le panel admin
